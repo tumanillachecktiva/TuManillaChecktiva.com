@@ -78,8 +78,12 @@
   .profileEmpty{grid-column:1/-1;border:1px dashed #8a6d1f;border-radius:15px;padding:15px;color:#ddd;line-height:1.45;background:rgba(0,0,0,.45)}
   @media(max-width:520px){.profileGrid{grid-template-columns:1fr}}
   .cameraOnly{width:100%;padding:24px 12px;font-size:22px;border-radius:19px;margin-top:14px}
-  #reader{width:100%;max-width:520px;margin:16px auto;background:#000;border-radius:18px;overflow:hidden}
+  #reader{position:relative;width:100%;max-width:520px;margin:16px auto;background:#000;border-radius:18px;overflow:hidden}
   #reader video{width:100%!important;height:auto!important;display:block;background:#000}
+#reader.scanBlocked video{filter:grayscale(.65) brightness(.55)}
+#reader.scanBlocked::after{content:'⏸ CÁMARA BLOQUEADA';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffe27a;font-weight:900;font-size:clamp(20px,6vw,34px);letter-spacing:.04em;text-align:center;text-shadow:0 2px 12px #000;background:rgba(0,0,0,.28);pointer-events:none;z-index:5}
+.scanCooldownTrack{height:14px;max-width:520px;margin:10px auto 4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,215,0,.55);border-radius:999px;overflow:hidden}
+.scanCooldownFill{height:100%;width:0;background:linear-gradient(90deg,#b8860b,#ffd700,#fff2a8);border-radius:999px;transition:width .18s linear}
   .cameraFallbackNote{margin:0;padding:12px 14px;color:#ffe27a;line-height:1.45;text-align:center;background:#120d00}
   .selectTray{margin-top:8px;padding:9px;border:2px solid #ffd84d;border-radius:16px;background:radial-gradient(circle at 0 0,rgba(0,200,83,.22),transparent 42%),radial-gradient(circle at 100% 0,rgba(255,16,39,.20),transparent 44%),linear-gradient(145deg,#001a0d,#080808 52%,#1d1400);box-shadow:0 14px 34px rgba(0,0,0,.58),0 0 18px rgba(255,216,77,.20);max-height:min(58vh,460px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .selectTray[hidden]{display:none!important}
@@ -436,7 +440,7 @@
       <p class="small" id="syncStatusLector"></p>
       <div id="reader"></div>
       <button type="button" id="cameraToggle" class="btn primary cameraOnly" onclick="return toggleCamera()">ACTIVAR CÁMARA</button>
-      <p class="small" id="scanCooldownStatus" style="text-align:center;font-weight:800">⏳ Después de leer cada boleta, el lector recarga 4 segundos antes de volver a leer.</p>
+      <p class="small" id="scanCooldownStatus" style="text-align:center;font-weight:800">⏳ Al leer cada código, la cámara se bloquea 10 segundos: en ese tiempo verifica el código, muestra el resultado y pasa la barrita antes de la segunda lectura.</p>
       <div id="result"></div>
     </div>
   </section>
@@ -1161,7 +1165,7 @@ const TU_MANILLA_CLOUD_ROW_ID='principal-tu-manilla-checktiva';
 })();
 let selectedMode='SI', selectedColor=COLORS[0].value, selectedColorName=COLORS[0].name, selectedColorText=COLORS[0].text, readerMode='INGRESO', readerZone='GEN';
 let adminZones=new Set(['GEN']), zoneSelectionMode='single', customZones=[], selectedProfile=null, currentReaderProfiles=[], pendingTab='admin';
-let scanner=null, scanLock=false, cameraStarting=false, cameraStream=null, cameraScanTimer=null; const SCAN_COOLDOWN_MS=4000; let scanCooldownUntil=0,scanCooldownTimer=null;
+let scanner=null, scanLock=false, cameraStarting=false, cameraStream=null, cameraScanTimer=null; const SCAN_COOLDOWN_MS=10000; let scanCooldownUntil=0,scanCooldownTimer=null,scanResultShown=false;
 
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
@@ -2505,7 +2509,7 @@ async function startNativeCameraFallback(){
       const detector=new BarcodeDetector({formats:['qr_code']});
       let detecting=false;
       cameraScanTimer=setInterval(async()=>{
-        if(detecting||!cameraStream||video.readyState<2)return;
+        if(detecting||scanLock||!cameraStream||video.readyState<2)return;
         detecting=true;
         try{
           const found=await detector.detect(video);
@@ -2519,6 +2523,7 @@ async function startNativeCameraFallback(){
   }else{
     $('cameraFallbackNote').textContent='Cámara activada. La librería QR no cargó en este navegador; revisa internet o usa el código manual del Administrador de lecturas.';
   }
+  if(scanLock)setScanCameraBlocked(true);
   setCameraButton();
   return true;
 }
@@ -2534,6 +2539,7 @@ async function startCamera(){
         nextScanner=new Html5Qrcode('reader');
         await nextScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:250,height:250}},text=>processScan(text),()=>{});
         scanner=nextScanner;
+        if(scanLock)setScanCameraBlocked(true);
         setCameraButton();
         return true;
       }catch(e){
@@ -2568,29 +2574,41 @@ async function stopCamera(){
   if(cameraScanTimer){clearInterval(cameraScanTimer);cameraScanTimer=null}
   if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}
   if(scanner){try{await scanner.stop()}catch(e){}scanner=null}
-  if($('reader'))$('reader').innerHTML='';
+  if($('reader')){$('reader').innerHTML='';$('reader').classList.remove('scanBlocked')}
   setCameraButton();
 }
 function scanCooldownSecondsLeft(){return Math.max(0,Math.ceil((scanCooldownUntil-Date.now())/1000))}
+function setScanCameraBlocked(blocked){
+  const box=$('reader');if(box)box.classList.toggle('scanBlocked',!!blocked);
+  if(scanner){try{if(blocked)scanner.pause(true);else scanner.resume()}catch(e){}}
+  const video=$('cameraFallbackVideo');
+  if(video){try{if(blocked)video.pause();else{const played=video.play();if(played&&played.catch)played.catch(()=>{})}}catch(e){}}
+}
 function renderScanCooldownStatus(){
   const box=$('scanCooldownStatus');if(!box)return;
   const left=scanCooldownSecondsLeft();
+  const leftMs=Math.max(0,scanCooldownUntil-Date.now());
+  const pct=scanLock&&scanCooldownUntil?Math.min(100,Math.max(0,(1-leftMs/SCAN_COOLDOWN_MS)*100)):0;
+  const bar='<span class="scanCooldownTrack" style="display:block"><span class="scanCooldownFill" style="display:block;width:'+pct.toFixed(1)+'%"></span></span>';
   box.innerHTML=scanLock&&left>0
-    ? '⏳ <b>Lector recargando: '+left+' segundo'+(left===1?'':'s')+'.</b> Espera para leer la siguiente boleta.'
+    ? (scanResultShown
+      ? '⏸ <b>Cámara bloqueada: '+left+' segundo'+(left===1?'':'s')+'.</b> Resultado mostrado; cuando la barrita se llene, vuelve a leer.'+bar
+      : '📷 <b>Verificando código...</b> Cámara bloqueada: '+left+' segundo'+(left===1?'':'s')+'.'+bar)
     : scanLock
-      ? '📷 <b>Leyendo boleta...</b>'
-      : '✅ <b>Lector listo.</b> Después de leer cada boleta recarga 4 segundos antes de volver a leer.';
+      ? '📷 <b>Verificando código...</b> Cámara bloqueada mientras valida.'+bar
+      : '✅ <b>Lector listo.</b> Al leer cada código, la cámara se bloquea 10 segundos: en ese tiempo verifica el código, muestra el resultado y pasa la barrita antes de la segunda lectura.';
 }
-function startScanCooldown(){
-  scanCooldownUntil=Date.now()+SCAN_COOLDOWN_MS;
+function startScanCooldown(keepUntil=false){
+  if(!keepUntil||!scanCooldownUntil)scanCooldownUntil=Date.now()+SCAN_COOLDOWN_MS;
   if(scanCooldownTimer)clearInterval(scanCooldownTimer);
   renderScanCooldownStatus();
   scanCooldownTimer=setInterval(()=>{
     if(Date.now()>=scanCooldownUntil){
       clearInterval(scanCooldownTimer);scanCooldownTimer=null;scanLock=false;scanCooldownUntil=0;
+      setScanCameraBlocked(false);
     }
     renderScanCooldownStatus();
-  },200);
+  },100);
 }
 function processManual(){
   if(scanLock)return alert('⏳ El lector está recargando. Espera '+Math.max(1,scanCooldownSecondsLeft())+' segundo(s) y vuelve a validar.');
@@ -2601,7 +2619,7 @@ function processManual(){
 }
 async function processScan(text,orderOverride=null){
   const clean=String(text||'').trim();if(!clean||scanLock)return;
-  scanLock=true;scanCooldownUntil=0;renderScanCooldownStatus();
+  scanLock=true;scanResultShown=false;scanCooldownUntil=Date.now()+SCAN_COOLDOWN_MS;setScanCameraBlocked(true);startScanCooldown(true);
   try{
     await Promise.race([pollCloudSync(),new Promise(resolve=>setTimeout(resolve,3500))]);
     const order=orderOverride?normalizeReaderConfig(orderOverride):getReaderConfig();
@@ -2616,7 +2634,7 @@ async function processScan(text,orderOverride=null){
   }catch(e){
     try{finish(false,'ERROR AL LEER','No se pudo completar la lectura. Espera la recarga del lector y vuelve a intentarlo.',null,'bad',false,null,getReaderConfig())}catch(_){}
   }finally{
-    startScanCooldown();
+    startScanCooldown(true);
   }
 }
 function validatePayload(p,order=getReaderConfig()){
@@ -2673,8 +2691,9 @@ function validatePayload(p,order=getReaderConfig()){
 function finish(ok,title,msg,p,kind,logIt=true,s,order=getReaderConfig()){
   kind=kind||(ok?'ok':'bad');
   const html=`<h2>${ok?'✅':'⛔'} ${esc(title)}</h2><p>${esc(msg)}</p>`+(p?`<p><b>${esc(p.t)}</b> · ${MODES[p.m].name}<br>${esc(p.c)} · ${esc(p.e)}<br>Lector: ${order.mode} · ${esc(zoneNames(order.zones&&order.zones.length?order.zones:[order.zone]))}<br>Localidades del código: ${esc(zoneNames(p.z))}</p>`:'');
-  const htmlWithCooldown=html+'<p><b>⏳ El lector recarga 4 segundos antes de leer la siguiente boleta.</b></p>';
+  const htmlWithCooldown=html+'<p><b>⏸ Cámara bloqueada 10 segundos desde que leyó el código. Cuando la barrita se llene, el lector vuelve a leer.</b></p>';
   [$('result'),$('resultAdmin')].forEach(box=>{box.className=kind;box.style.display='block';box.innerHTML=htmlWithCooldown});
+  scanResultShown=true;renderScanCooldownStatus();
   if(appConfig.readerVibration&&navigator.vibrate)navigator.vibrate(ok?[120]:[250,100,250]);
   if(appConfig.readerSound)beep(ok);
   if(logIt){
