@@ -70,6 +70,11 @@
   .readerModes button{padding:27px 6px;border-radius:19px;border:3px solid #444;background:#111;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
   .readerModes button.selected[data-reader="INGRESO"]{background:linear-gradient(135deg,#b8860b,#ffd84d,#fff0a0);border-color:#ffe27a;color:#160000;box-shadow:0 0 20px rgba(255,216,77,.45)}
   .readerModes button.selected[data-reader="SALIDA"]{background:linear-gradient(135deg,#7a000d,#ff1027,#ff5a3c);border-color:#ffb3ba;color:#fff;box-shadow:0 0 20px rgba(255,16,39,.55)}
+   .readerModes button.readerFunctionDisabled{opacity:.28;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
+   .readerManualModes{max-width:520px;margin:0 auto}
+   .readerManualModes button{padding:15px 6px;font-size:18px}
+   .readerManualModes button.selected[data-reader-manual="INGRESO"]{background:linear-gradient(135deg,#b8860b,#ffd84d,#fff0a0);border-color:#ffe27a;color:#160000;box-shadow:0 0 20px rgba(255,216,77,.45)}
+   .readerManualModes button.selected[data-reader-manual="SALIDA"]{background:linear-gradient(135deg,#7a000d,#ff1027,#ff5a3c);border-color:#ffb3ba;color:#fff;box-shadow:0 0 20px rgba(255,16,39,.55)}
   .profileGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:11px}
   .profileBtn{position:relative;text-align:left;border:2px solid #555;background:linear-gradient(145deg,#160407,#0b0b0b 58%,#1d1500);color:#fff;border-radius:16px;padding:13px 12px 13px 20px;cursor:pointer;min-height:92px;line-height:1.35}
   .profileBtn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;border-radius:14px 0 0 14px;background:var(--profile-color,#ffd84d)}
@@ -437,6 +442,14 @@
     <div class="card">
       <h2>Lector</h2>
       <div class="summary" id="readerOrderSummary" style="margin-bottom:12px"></div>
+      <div id="readerManualBox" style="display:none;margin-bottom:12px">
+        <p class="small" style="text-align:center;font-weight:900;margin:0 0 8px">Manejo manual desde el Lector</p>
+        <div class="readerModes readerManualModes">
+          <button type="button" data-reader-manual="INGRESO" onclick="setReaderManualMode('INGRESO')">INGRESO</button>
+          <button type="button" data-reader-manual="SALIDA" onclick="setReaderManualMode('SALIDA')">SALIDA</button>
+        </div>
+        <p class="small" id="readerManualModeText" style="text-align:center;font-weight:800"></p>
+      </div>
       <p class="small" id="syncStatusLector"></p>
       <div id="reader"></div>
       <button type="button" id="cameraToggle" class="btn primary cameraOnly" onclick="return toggleCamera()">ACTIVAR CÁMARA</button>
@@ -609,6 +622,7 @@
         <button data-reader="INGRESO" class="selected" onclick="setReaderMode('INGRESO')">INGRESO</button>
         <button data-reader="SALIDA" onclick="setReaderMode('SALIDA')">SALIDA</button>
       </div>
+      <p class="small" id="readerFunctionText" style="text-align:center;font-weight:800">Al escoger una entrada abajo, INGRESO y SALIDA se sincronizan según el permiso de esa categoría.</p>
 
       <h3>2. Selecciona exactamente esta entrada</h3>
       <p class="small">Estos botoncitos salen de los códigos y lotes que crea el administrador. Cada uno trae su localidad, tipo de manilla y permiso exacto.</p>
@@ -1165,7 +1179,7 @@ const TU_MANILLA_CLOUD_ROW_ID='principal-tu-manilla-checktiva';
 })();
 let selectedMode='SI', selectedColor=COLORS[0].value, selectedColorName=COLORS[0].name, selectedColorText=COLORS[0].text, readerMode='INGRESO', readerZone='GEN';
 let adminZones=new Set(['GEN']), zoneSelectionMode='single', customZones=[], selectedProfile=null, currentReaderProfiles=[], pendingTab='admin';
-let scanner=null, scanLock=false, cameraStarting=false, cameraStream=null, cameraScanTimer=null; const SCAN_COOLDOWN_MS=10000; let scanCooldownUntil=0,scanCooldownTimer=null,scanResultShown=false;
+let scanner=null, scanLock=false, cameraStarting=false, cameraStream=null, cameraScanTimer=null, readerManualMode=null; const SCAN_COOLDOWN_MS=10000; let scanCooldownUntil=0,scanCooldownTimer=null,scanResultShown=false;
 
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
@@ -1770,8 +1784,9 @@ function renderReaderProfiles(){
       <small>${esc(pr.event)} · ${pr.qty} códigos${pr.colorName?' · '+esc(pr.colorName):''}</small><small>💰 Valor: ${pr.price?money(pr.price)+' por manilla':'Precio por confirmar'}</small>
     </button>`).join(''):'<div class="profileEmpty">Todavía no hay accesos creados por el administrador. Cuando cree un lote, aquí aparecerá su botoncito con localidad, tipo y permiso exacto.</div>';
   const draftProfile=getDraftReaderConfig().profile;
+  const allowedProfileFunctions=readerFunctionsForProfile(draftProfile);
   $('selectedProfileText').innerHTML=draftProfile
-    ? 'Entrada exacta elegida: <b>'+esc(zoneName(draftProfile.zone))+' · '+esc(draftProfile.type)+' · '+MODES[draftProfile.mode].name+'</b>. Al oprimir SINCRONIZAR CON LECTOR Y ESCÁNER, solo pasarán códigos iguales a ese acceso.'
+    ? 'Entrada exacta elegida: <b>'+esc(zoneName(draftProfile.zone))+' · '+esc(draftProfile.type)+' · '+MODES[draftProfile.mode].name+'</b>. '+(allowedProfileFunctions.length===2?'Los botones INGRESO y SALIDA quedan activados y el lector detecta solo si es entrada o salida; desde el Lector también se puede manejar manual con sus dos botoncitos.':'Solo queda activado el botón '+allowedProfileFunctions[0]+'; el otro queda desactivado.')+' Al oprimir SINCRONIZAR CON LECTOR Y ESCÁNER, solo pasarán códigos iguales a ese acceso.'
     : 'Sin acceso exacto elegido. Al sincronizar, el Lector validará usando solo la localidad elegida abajo.';
   $('clearProfileBtn').style.display=draftProfile?'block':'none';
 }
@@ -1794,7 +1809,21 @@ function setReaderZoneSelectionMode(multi){
 }
 function buildChips(){
   const draftOrder=getDraftReaderConfig();
-  document.querySelectorAll('[data-reader]').forEach(x=>x.classList.toggle('selected',x.dataset.reader===draftOrder.mode));
+  const allowedReaderFunctions=readerFunctionsForProfile(draftOrder.profile);
+  const autoReaderFunction=!!draftOrder.profile&&allowedReaderFunctions.length===2;
+  document.querySelectorAll('[data-reader]').forEach(x=>{
+    const enabled=allowedReaderFunctions.includes(x.dataset.reader);
+    x.classList.toggle('selected',autoReaderFunction?enabled:x.dataset.reader===draftOrder.mode);
+    x.classList.toggle('readerFunctionDisabled',!enabled);
+    x.disabled=!enabled;
+    x.setAttribute('aria-disabled',String(!enabled));
+    x.title=enabled?'':(draftOrder.profile?'Esta categoría es '+((MODES[draftOrder.profile.mode]||{}).name||'')+': este botón queda desactivado.':'');
+  });
+  if($('readerFunctionText'))$('readerFunctionText').innerHTML=draftOrder.profile
+    ? (allowedReaderFunctions.length===2
+      ? '✅ <b>'+esc(zoneName(draftOrder.profile.zone))+' · '+esc(draftOrder.profile.type)+' · '+MODES[draftOrder.profile.mode].name+'</b>: INGRESO y SALIDA quedan activados y el lector detecta solo si es entrada o salida. Desde el Lector también se puede manejar manual con sus dos botoncitos.'
+      : '✅ <b>'+esc(zoneName(draftOrder.profile.zone))+' · '+esc(draftOrder.profile.type)+' · '+MODES[draftOrder.profile.mode].name+'</b>: solo queda activado <b>'+allowedReaderFunctions[0]+'</b>; el otro botón queda desactivado.')
+    : 'Al escoger una entrada abajo, INGRESO y SALIDA se sincronizan según el permiso de esa categoría.';
   $('readerZones').innerHTML=zoneGroupsHTML(new Set(draftOrder.zones&&draftOrder.zones.length?draftOrder.zones:[draftOrder.zone]),'readerZoneSearch','setReaderZone');
   if($('readerZoneSingleBtn'))$('readerZoneSingleBtn').classList.toggle('selected',!draftOrder.multiZones);
   if($('readerZoneMultiBtn'))$('readerZoneMultiBtn').classList.toggle('selected',!!draftOrder.multiZones);
@@ -1847,7 +1876,7 @@ function addCustomZone(){
 function setColor(i){selectedColor=COLORS[i].value;selectedColorName=COLORS[i].name;selectedColorText=COLORS[i].text;buildChips();updateSummary()}
 function setCustomColor(v){selectedColor=v;selectedColorName='Personalizado '+v.toUpperCase();selectedColorText='#fff';buildChips();updateSummary()}
 function setMode(m){selectedMode=m;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('selected',x.dataset.mode===m));$('maxBox').style.display=m==='LM'?'block':'none';updateSummary()}
-function setReaderMode(m){setDraftReaderOrder({mode:m});$('result').style.display='none';$('resultAdmin').style.display='none'}
+function setReaderMode(m){const draft=getDraftReaderConfig();const allowed=readerFunctionsForProfile(draft.profile);if(!allowed.includes(m))return;if(draft.profile&&allowed.length===2)return;setDraftReaderOrder({mode:m});$('result').style.display='none';$('resultAdmin').style.display='none'}
 
 function formData(){
   return {
@@ -2634,6 +2663,7 @@ async function processScan(text,orderOverride=null){
   }catch(e){
     try{finish(false,'ERROR AL LEER','No se pudo completar la lectura. Espera la recarga del lector y vuelve a intentarlo.',null,'bad',false,null,getReaderConfig())}catch(_){}
   }finally{
+    readerManualMode=null;renderReaderManualMode();
     startScanCooldown(true);
   }
 }
@@ -2662,31 +2692,36 @@ function validatePayload(p,order=getReaderConfig()){
   if(!normalizeZones(p.z).some(z=>orderZones.includes(z)))return finish(false,'LOCALIDAD NO PERMITIDA','Esta manilla es '+p.t+' y no puede pasar por '+(order.multiZones?'ninguna de estas localidades: ':'')+zoneNames(orderZones)+'. Su código solo permite: '+zoneNames(p.z)+'.',p,'bad',true,null,order);
 
   let s=states[p.c]||{status:'fuera',entries:0,exits:0,last:''};
+  const autoFunction=!!(order.profile&&readerFunctionsForProfile(order.profile).length===2);
+  const detectedMode=autoFunction?(readerManualMode||(s.status==='adentro'?'SALIDA':'INGRESO')):order.mode;
+  const effectiveOrder={...order,mode:detectedMode};
+  const detectedText=(readerManualMode&&autoFunction?'Manual desde el Lector: se registró ':'El lector detectó ')+(detectedMode==='INGRESO'?'la entrada':'la salida')+'. ';
   let ok=false,title='',msg='';
   if(p.m==='SI'){
-    if(order.mode==='SALIDA'){title='SOLO INGRESO';msg='Este código no permite registrar salida ni reingreso.'}
+    if(detectedMode==='SALIDA'){title='SOLO INGRESO';msg='Este código no permite registrar salida ni reingreso.'}
     else if(s.entries>=1){title='YA FUE USADA';msg='Esta manilla de solo ingreso ya entró y quedó quemada.'}
     else{ok=true;title='INGRESO VÁLIDO';msg='Manilla de un solo ingreso. Queda quemada desde ahora.';s.entries++;s.status='adentro'}
   }else if(p.m==='SS'){
-    if(order.mode==='INGRESO'){title='SOLO SALIDA';msg='Este código no sirve para ingresar.'}
+    if(detectedMode==='INGRESO'){title='SOLO SALIDA';msg='Este código no sirve para ingresar.'}
     else if(s.exits>=1){title='SALIDA YA REGISTRADA';msg='Esta manilla ya registró su única salida.'}
     else{ok=true;title='SALIDA VÁLIDA';msg='Salida registrada correctamente.';s.exits++;s.status='fuera'}
   }else if(p.m==='IS'){
-    if(order.mode==='INGRESO'&&s.status==='adentro'){title='YA ESTÁ ADENTRO';msg='Debe registrar salida antes de volver a ingresar.'}
-    else if(order.mode==='SALIDA'&&s.status!=='adentro'){title='NO ESTÁ ADENTRO';msg='No tiene un ingreso abierto para registrar salida.'}
-    else{ok=true;title=order.mode+' VÁLIDA';msg='Control de ingreso y salida actualizado.';if(order.mode==='INGRESO'){s.entries++;s.status='adentro'}else{s.exits++;s.status='fuera'}}
+    if(detectedMode==='INGRESO'&&s.status==='adentro'){title='YA ESTÁ ADENTRO';msg='Manual en INGRESO, pero este código ya está adentro. La próxima lectura automática detecta la salida.'}
+    else if(detectedMode==='SALIDA'&&s.status!=='adentro'){title='NO ESTÁ ADENTRO';msg='Manual en SALIDA, pero este código está fuera. La próxima lectura automática detecta la entrada.'}
+    else{ok=true;title=detectedMode==='INGRESO'?'INGRESO VÁLIDO':'SALIDA VÁLIDA';if(detectedMode==='INGRESO'){s.entries++;s.status='adentro'}else{s.exits++;s.status='fuera'}msg=detectedText+'Queda '+s.status+'. Entradas: '+s.entries+' · Salidas: '+s.exits+'. Puede volver a pasar las veces que sea; la próxima lectura detecta el movimiento contrario.'}
   }else if(p.m==='LI'){
-    ok=true;title='ACCESO LIBRE';msg='Puede entrar y salir cuantas veces quiera. Este código no se quema.';
-    if(order.mode==='INGRESO'){s.entries++;s.status='adentro'}else{s.exits++;s.status='fuera'}
+    ok=true;title=detectedMode==='INGRESO'?'INGRESO LIBRE VÁLIDO':'SALIDA LIBRE VÁLIDA';
+    if(detectedMode==='INGRESO'){s.entries++;s.status='adentro'}else{s.exits++;s.status='fuera'}
+    msg=detectedText+'Acceso libre ilimitado, este código no se quema. Queda '+s.status+'. Entradas: '+s.entries+' · Salidas: '+s.exits+'.';
   }else if(p.m==='LM'){
-    if(order.mode==='INGRESO'&&s.entries>=p.n){title='LÍMITE COMPLETO';msg='Ya usó sus '+p.n+' ingresos permitidos.'}
-    else if(order.mode==='INGRESO'&&s.status==='adentro'){title='YA ESTÁ ADENTRO';msg='Debe salir antes de usar otro ingreso.'}
-    else if(order.mode==='SALIDA'&&s.status!=='adentro'){title='NO ESTÁ ADENTRO';msg='No tiene un ingreso abierto para registrar salida.'}
-    else{ok=true;title=order.mode+' VÁLIDA';if(order.mode==='INGRESO'){s.entries++;s.status='adentro';msg='Ingreso '+s.entries+' de '+p.n+'.'}else{s.exits++;s.status='fuera';msg='Salida registrada. Ingresos usados: '+s.entries+' de '+p.n+'.'}}
+    if(detectedMode==='INGRESO'&&s.entries>=p.n){title='LÍMITE COMPLETO';msg='Ya usó sus '+p.n+' ingresos permitidos.'}
+    else if(detectedMode==='INGRESO'&&s.status==='adentro'){title='YA ESTÁ ADENTRO';msg='Manual en INGRESO, pero este código ya está adentro. La próxima lectura automática detecta la salida.'}
+    else if(detectedMode==='SALIDA'&&s.status!=='adentro'){title='NO ESTÁ ADENTRO';msg='Manual en SALIDA, pero este código está fuera. La próxima lectura automática detecta la entrada.'}
+    else{ok=true;title=detectedMode==='INGRESO'?'INGRESO VÁLIDO':'SALIDA VÁLIDA';if(detectedMode==='INGRESO'){s.entries++;s.status='adentro';msg=detectedText+'Ingreso '+s.entries+' de '+p.n+'. Queda adentro.'}else{s.exits++;s.status='fuera';msg=detectedText+'Salida registrada. Ingresos usados: '+s.entries+' de '+p.n+'. Queda fuera.'}}
   }
 
   s.last=new Date().toISOString();states[p.c]=s;save('tmc_states',states);
-  finish(ok,title,msg,p,ok?'ok':'bad',true,s,order);
+  finish(ok,title,msg,p,ok?'ok':'bad',true,s,effectiveOrder);
 }
 function finish(ok,title,msg,p,kind,logIt=true,s,order=getReaderConfig()){
   kind=kind||(ok?'ok':'bad');
@@ -4248,6 +4283,12 @@ function exportCodes(){downloadExcel('tu-manilla-codigos.xlsx',[['codigo','event
 function exportSales(){downloadExcel('tu-manilla-registros-de-ventas.xlsx',[['fecha','estado','evento','tipo','localidad','permiso','cantidad','codigos_qr','precio_unitario','total','recibido','saldo','metodo_pago','numero_cuenta_deposito','comprobante','estado_pago','entrega','forma_entrega','direccion','cliente','cuenta_enlazada','celular','documento','correo','vendedor','nota'],...sales.map(x=>[x.time,x.status||'ACTIVA',x.event,x.type,x.zone,x.mode,x.qty,(x.codes||[]).join(' '),x.unitPrice,x.total,x.paidAmount??x.total,x.balance||0,x.payment,x.paymentAccountNumber||'',x.receiptImage?'SUBIDO':'SIN COMPROBANTE',x.paymentStatus||'PAGADO',x.deliveryStatus||'',x.deliveryMethod||'',x.address||'',x.client,x.accountId||'',x.phone||'',x.document||'',x.email||'',x.seller,x.note])])}
 function exportLogs(){downloadExcel('tu-manilla-registros-lecturas.xlsx',[['fecha','codigo','tipo','permiso','lector','zona','resultado','motivo','evento','comprador','folio','entrega'],...logs.map(l=>[l.time,l.code,l.type,l.mode,l.readerMode,l.zone,l.result,l.reason,l.event,l.buyer||'',l.saleId||'',l.deliveryStatus||''])])}
 
+function readerFunctionsForProfile(profile){
+  if(!profile)return ['INGRESO','SALIDA'];
+  if(profile.mode==='SI')return ['INGRESO'];
+  if(profile.mode==='SS')return ['SALIDA'];
+  return ['INGRESO','SALIDA'];
+}
 function normalizeReaderConfig(c){
   c=c||{};
   const profile=c.profile&&c.profile.zone?c.profile:null;
@@ -4256,7 +4297,10 @@ function normalizeReaderConfig(c){
   if(!zones.length)zones=['GEN'];
   const multiZones=!profile&&!!c.multiZones;
   if(!multiZones)zones=[zones[0]];
-  return {mode:c.mode==='SALIDA'?'SALIDA':'INGRESO',zone:zones[0],zones,multiZones,profile,updatedAt:Number(c.updatedAt||0),deviceId:c.deviceId||''};
+  const allowedFunctions=readerFunctionsForProfile(profile);
+  let mode=c.mode==='SALIDA'?'SALIDA':'INGRESO';
+  if(!allowedFunctions.includes(mode))mode=allowedFunctions[0];
+  return {mode,zone:zones[0],zones,multiZones,profile,updatedAt:Number(c.updatedAt||0),deviceId:c.deviceId||''};
 }
 function getReaderConfig(){
   return normalizeReaderConfig(readerConfig||{mode:readerMode,zone:readerZone,profile:selectedProfile});
@@ -4285,15 +4329,50 @@ function setDraftReaderOrder(partial){
 }
 function readerOrderText(order){
   order=normalizeReaderConfig(order||getReaderConfig());
-  if(order.profile)return order.mode+' · ENTRADA EXACTA: '+zoneName(order.profile.zone)+' · '+order.profile.type+' · '+MODES[order.profile.mode].name+' · '+order.profile.event;
+  if(order.profile)return (readerFunctionsForProfile(order.profile).length===2?'INGRESO/SALIDA AUTOMÁTICO':order.mode)+' · ENTRADA EXACTA: '+zoneName(order.profile.zone)+' · '+order.profile.type+' · '+MODES[order.profile.mode].name+' · '+order.profile.event;
   return order.mode+(order.multiZones?' · LOCALIDADES: ':' · LOCALIDAD: ')+zoneNames(order.zones);
+}
+function readerPermissionLimitText(order){
+  order=normalizeReaderConfig(order||getReaderConfig());
+  if(!order.profile)return 'Permiso del lector: solo registra '+order.mode+' en '+zoneNames(order.zones)+'. Limitación: códigos de otra localidad no pasan y cada código conserva su propio permiso.';
+  const p=order.profile;
+  const bothFunctions=readerFunctionsForProfile(p).length===2;
+  const base='Permiso del lector: solo códigos exactos '+zoneName(p.zone)+' · '+p.type+' · '+MODES[p.mode].name+' · '+p.event+'. '+(bothFunctions?'Función automática: detecta entrada o salida según el estado del código. ':'Función sincronizada: '+order.mode+'. ');
+  if(p.mode==='SI')return base+'Limitación: SALIDA desactivada; registra un solo INGRESO y la segunda lectura queda como ya usada.';
+  if(p.mode==='SS')return base+'Limitación: INGRESO desactivado; registra una sola SALIDA y la segunda lectura queda como salida ya registrada.';
+  if(p.mode==='IS')return base+'Limitación: solo códigos de esta categoría; si el código está fuera registra INGRESO y si está adentro registra SALIDA, las veces que sea. Con los botoncitos del Lector se puede forzar manual la próxima lectura.';
+  if(p.mode==='LI')return base+'Limitación: acceso libre ilimitado, el código no se quema; si está fuera registra INGRESO y si está adentro registra SALIDA. Con los botoncitos del Lector se puede forzar manual la próxima lectura.';
+  if(p.mode==='LM')return base+'Limitación: máximo '+Number(p.max||0)+' ingresos; si está fuera registra INGRESO y si está adentro registra SALIDA. Con los botoncitos del Lector se puede forzar manual la próxima lectura.';
+  return base;
+}
+function readerAutoFunctionEnabled(order){
+  order=normalizeReaderConfig(order||getReaderConfig());
+  return !!(order.profile&&readerFunctionsForProfile(order.profile).length===2);
+}
+function renderReaderManualMode(){
+  const box=$('readerManualBox');if(!box)return;
+  const enabled=readerAutoFunctionEnabled(getReaderConfig());
+  if(!enabled)readerManualMode=null;
+  box.style.display=enabled?'block':'none';
+  document.querySelectorAll('[data-reader-manual]').forEach(x=>x.classList.toggle('selected',x.dataset.readerManual===readerManualMode));
+  if($('readerManualModeText'))$('readerManualModeText').innerHTML=readerManualMode
+    ? '✋ <b>Manual: '+readerManualMode+'</b> para la próxima lectura. Después vuelve solo a automático; oprime el mismo botón para cancelar el manual.'
+    : '🤖 <b>Automático:</b> el lector detecta solo si es entrada o salida según el estado del código. Oprime INGRESO o SALIDA solo para manejar manualmente la próxima lectura.';
+}
+function setReaderManualMode(mode){
+  if(!readerAutoFunctionEnabled(getReaderConfig()))return;
+  readerManualMode=readerManualMode===mode?null:mode;
+  renderReaderManualMode();
 }
 function renderReaderOrder(){
   const order=getReaderConfig();
-  if($('readerOrderSummary'))$('readerOrderSummary').innerHTML='<b>Orden sincronizada del Administrador de lecturas</b><br>'+esc(readerOrderText(order))+(order.updatedAt?'<br><span class="small">Orden guardada: '+esc(new Date(order.updatedAt).toLocaleString())+'.</span>':'')+'<br><span class="small">La cámara y el código manual obedecen exactamente esta configuración guardada.</span>';
+  if($('readerOrderSummary'))$('readerOrderSummary').innerHTML='<b>Orden sincronizada del Administrador de lecturas</b><br>'+esc(readerOrderText(order))+(order.updatedAt?'<br><span class="small">Orden guardada: '+esc(new Date(order.updatedAt).toLocaleString())+'.</span>':'')+'<br><span class="small"><b>'+esc(readerPermissionLimitText(order))+'</b></span><br><span class="small">La cámara y el código manual obedecen exactamente esta configuración guardada.</span>';
+  renderReaderManualMode();
 }
 function applyReaderConfig(config,options={}){
+  const previousReaderKey=readerConfig?readerConfigKey(readerConfig):'';
   readerConfig=normalizeReaderConfig(config);
+  if(previousReaderKey&&previousReaderKey!==readerConfigKey(readerConfig))readerManualMode=null;
   if(!draftReaderDirty||options.forceDraft){draftReaderConfig={...readerConfig};draftReaderDirty=false}
   readerMode=readerConfig.mode;readerZone=readerConfig.zone;selectedProfile=readerConfig.profile;
   suppressCloudPush=true;
@@ -4341,7 +4420,7 @@ async function syncReaderAndScanner(){
     showTab('lector');
     const cameraOk=await startCamera();
     const orderText=readerOrderText(getReaderConfig());
-    setSyncStatus('<b>✅ Lector y escáner sincronizados</b> · '+new Date().toLocaleTimeString()+'<br>Orden exacta guardada: <b>'+esc(orderText)+'</b>.'+(cloudReady()?(cloudOk?'<br>La misma orden quedó subida a la nube para los demás celulares.':'<br>Quedó guardada en este Lector y se subirá a la nube al volver la conexión.'):'<br>Quedó guardada en el Lector de esta misma aplicación.')+(cameraOk?'<br>Escáner abierto y listo para leer los códigos de esa configuración.':'<br>La orden quedó sincronizada; permite la cámara para abrir el escáner.'));
+    setSyncStatus('<b>✅ Lector y escáner sincronizados</b> · '+new Date().toLocaleTimeString()+'<br>Orden exacta guardada: <b>'+esc(orderText)+'</b>.<br>'+esc(readerPermissionLimitText(getReaderConfig()))+(cloudReady()?(cloudOk?'<br>La misma orden quedó subida a la nube para los demás celulares.':'<br>Quedó guardada en este Lector y se subirá a la nube al volver la conexión.'):'<br>Quedó guardada en el Lector de esta misma aplicación.')+(cameraOk?'<br>Escáner abierto y listo para leer los códigos de esa configuración.':'<br>La orden quedó sincronizada; permite la cámara para abrir el escáner.'));
     renderReaderOrder();renderReaderSyncDraftStatus();
   }finally{
     syncReaderInProgress=false;
