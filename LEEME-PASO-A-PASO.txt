@@ -1,0 +1,50 @@
+TU MANILLA CHECKTIVA · TODO PARA SUBIR
+=======================================
+
+ESTADO: LA NUBE YA QUEDO ANCLADA EN EL index.html
+Proyecto Supabase nuevo y separado de este programa.
+La Project URL quedo sin /rest/v1/ al final porque el programa
+lo agrega solo al conectarse. La llave es la publica
+sb_publishable_ y el index la envia como corresponde.
+
+SIGUE: GITHUB · DONDE SE PUBLICA LA PAGINA
+------------------------------------------
+Carpeta: 01-GITHUB-SUBIR-EL-CONTENIDO
+Sube el CONTENIDO de esa carpeta, NO la carpeta.
+
+1. En tu cuenta nueva de GitHub crea un repositorio nuevo y publico,
+   por ejemplo: Tu-Manilla-Checktiva
+2. Entra al repositorio > Add file > Upload files.
+3. Sube estos 11 archivos sueltos, en la raiz:
+   - index.html ................ la pagina/aplicacion completa ya anclada a la nube
+   - manifest.webmanifest ...... nombre, logo e instalacion desde Chrome
+   - sw.js ..................... service worker: instalacion, cache y actualizacion
+   - icon-192.png .............. logo de la app instalada
+   - icon-512.png .............. logo de la app instalada
+   - icon-maskable-512.png ..... logo adaptable de Android
+   - apple-touch-icon.png ...... logo para iPhone/iPad
+   - logo-tu-manilla-checktiva.png ....... logo transparente
+   - logo-tu-manilla-checktiva-1024.png .. logo grande
+   - favicon.ico ............... logo pequeno de la pestana
+   - .nojekyll ................. para que GitHub Pages publique tal cual
+4. Oprime Commit changes.
+5. Entra a Settings > Pages.
+6. En Build and deployment escoge: Deploy from a branch.
+7. Branch: main · carpeta: / (root) · Save.
+8. Espera 1 o 2 minutos y GitHub te da el enlace de la pagina.
+9. Envia el enlace del repositorio y el enlace de Pages para revisar.
+   Nunca envies tu contrasena ni tokens de GitHub.
+
+SUPABASE · YA HECHO
+-------------------
+Carpeta: 02-SUPABASE-EJECUTAR/tu_manilla_nube.sql
+Ese SQL ya se ejecuto con Success. No rows returned.
+Crea la unica tabla tu_manilla_checktiva_sync y la fila
+principal-tu-manilla-checktiva que sincroniza todos los celulares.
+No hay que volver a ejecutarlo.
+
+LO QUE CARGA SOLO POR INTERNET (NO SE SUBE)
+-------------------------------------------
+- El lector de QR de camara y el lector OCR del comprobante cargan
+  sus librerias por internet automaticamente desde el index.html.
+- La sincronizacion con Supabase tambien necesita internet.
