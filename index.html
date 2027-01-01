@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,7 +18,7 @@
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 6% 0%,rgba(0,166,81,.24),transparent 34%),radial-gradient(circle at 94% 10%,rgba(255,16,39,.20),transparent 36%),radial-gradient(circle at 50% 100%,rgba(255,216,77,.16),transparent 44%),#030303;background-attachment:fixed;color:#fff;min-height:100vh}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 6% 0%,rgba(0,166,81,.24),transparent 34%),radial-gradient(circle at 94% 10%,rgba(255,16,39,.20),transparent 36%),radial-gradient(circle at 50% 100%,rgba(255,216,77,.16),transparent 44%),#ffffff;background-attachment:fixed;color:#fff;min-height:100vh}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75;background-image:radial-gradient(circle,#ffe27a 1px,transparent 1.6px),radial-gradient(circle,#ff2438 1px,transparent 1.7px),radial-gradient(circle,#fff3b0 .7px,transparent 1.3px),radial-gradient(circle,#b8860b 1px,transparent 1.8px);background-size:74px 74px,113px 113px,47px 47px,151px 151px;background-position:0 0,31px 44px,17px 9px,73px 91px}
   body>*{position:relative;z-index:1}
   header{background:radial-gradient(circle at 12% 20%,rgba(0,200,83,.28),transparent 38%),radial-gradient(circle at 88% 18%,rgba(255,16,39,.26),transparent 40%),linear-gradient(120deg,#001a0d 0%,#2b0005 42%,#1d1400 72%,#00140a 100%);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#00a651,#ffd84d,#ff1027,#ffd84d,#00a651) 1;padding:16px;text-align:center;position:sticky;top:0;z-index:20;box-shadow:0 8px 28px rgba(0,166,81,.20),0 10px 30px rgba(255,16,39,.20)}
@@ -304,6 +305,49 @@
   .methodNums b{display:block;color:#fff;font-size:15px;margin-top:2px}
   @media(max-width:640px){.methodGrid{grid-template-columns:1fr}}
   @media print{body::before{display:none!important}body>*{display:none!important}#printArea{display:block!important;color:#000;background:#fff;padding:10px}}
+
+  /* Fondo clarito del tema: mismos colores, misma marca de agua y mismo escarchado */
+  :root{color-scheme:only light}
+  body{color:#161616}
+  header{background:radial-gradient(circle at 12% 20%,rgba(0,200,83,.20),transparent 38%),radial-gradient(circle at 88% 18%,rgba(255,16,39,.16),transparent 40%),linear-gradient(120deg,#ffffff 0%,#fff8e6 42%,#fff1f2 72%,#ffffff 100%)}
+  header p{color:#444}
+  nav{background:rgba(255,255,255,.96);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+  .currentView{color:#8a5a00;text-shadow:none}
+  nav button{background:#f2f2f2;color:#161616}
+  .menuPanel,.card,.homeHero,.homeGalleryCard,.homeHero .eventCard,.homeAccountSemi,.selectTray{background:radial-gradient(circle at 0 0,rgba(0,166,81,.14),transparent 42%),radial-gradient(circle at 100% 0,rgba(255,16,39,.11),transparent 44%),linear-gradient(145deg,#ffffff,#fffdf4 55%,#fff7f7);color:#161616;box-shadow:0 10px 28px rgba(0,0,0,.14),inset 0 0 24px rgba(255,216,77,.10)}
+  h2{color:#9a6500;text-shadow:none}
+  label{color:#7a5200}
+  .small{color:#555}
+  input,select,textarea{background:#ffffff;color:#161616}
+  .mode,.chip,.optionBtn,.selectionMode button,.readerModes button,.cashToggle,.profileBtn,.item,.paymentAccountItem,.methodCard,.batchSaleBtn,.check,.configToggle,.homeAccountOptions button,.selectTrayOption,.qtyBtn,.codeChip{background:#ffffff;color:#161616}
+  .summary,.warn,.configBar,.pendingMessage,.paymentAccountBox,.accountPanel,.zoneGroups,.profileEmpty,.selectTrayInfo,.receiptPreview,.projectPhotoPreview,.accountTableWrap,.modalBox,.qrCard,.stat{background:linear-gradient(145deg,#ffffff,#fff8e6);color:#161616}
+  .configBar.maintenance{background:#fff1f2}
+  .configBar.support{background:#f0fff4}
+  .profileEmpty,.selectTrayInfo{color:#444}
+  .paymentAccountNumber,.methodAccount,.paymentAccountItem .num{color:#161616;text-shadow:none}
+  .paymentAccountOwner{color:#333}
+  .paymentAccountBox small,.methodCard h3,.paymentAccountItem b,.accountPanel h3,.homeAccountOptions b{color:#8a5a00}
+  .homeAccountOptions span,.cashToggle small{color:#555}
+  .methodNums span{background:#fff8e6;color:#555}
+  .methodNums b{color:#161616}
+  .eventPrice{color:#8a5a00;text-shadow:none;background:rgba(255,216,77,.22)}
+  .generatedEventsHint{color:#8a5a00;text-shadow:none}
+  .progress{background:#e7e7e7}
+  .modal{background:rgba(0,0,0,.45)}
+
+  .stat b{color:#9a6500;text-shadow:none}
+  .stat span,.mode span,.profileBtn span,.configToggle span{color:#444}
+  .profileBtn b,.selectTrayInfo b,.zoneGroupTitle,.qrCount,.configBar a,.configToggle b,.qtyBtn,.codeChip,.homeAccountText b,.batchSaleBtn b,.homeGalleryCard figcaption b{color:#8a5a00;text-shadow:none}
+  .profileBtn small,.accountDivider,.homeAccountText span{color:#555}
+  .profileBtn.selected b,.batchSaleBtn.selected b{color:#ffe27a}
+  .mode.selected span,.profileBtn.selected span,.batchSaleBtn.selected span{color:#eee}
+  .profileBtn.selected small{color:#bbb}
+  .selectTrayOption small{color:#555}
+  .accountTable td{color:#161616;border-bottom:1px solid #e3d9b8}
+  .accountTable .num{color:#8a5a00}
+  .qrMeta,.configNote,.homeGallerySub{color:#333;text-shadow:none}
+  .batchSaleBtn span{color:#333}
+  .cashState{color:#c81e2b}
 </style>
 </head>
 <body>
@@ -802,7 +846,7 @@
   <section id="sec-pendientes">
     <div class="card">
       <h2>🔔 Pendientes</h2>
-      <p class="small">Aquí llega el mensajito de cada compra o reserva cuando oprimen <b>COMPRAR Y RESERVAR</b>. Cada pendiente dice si es <b>RESERVA</b> o <b>MANILLA YA COMPRADA</b>, y si está <b>POR RECLAMAR</b>.</p>
+      <p class="small">Aquí llega directamente el mensajito de cada compra o reserva cuando oprimen <b>COMPRAR Y RESERVAR</b> desde cualquier celular, tablet o computador. Cada pendiente dice si es <b>RECLAMAR YA PAGADO</b> o <b>RECLAMAR · PAGA EN EFECTIVO</b>, con toda su información y su código.</p>
       <div class="summary" id="pendingSummary"></div>
       <div class="stats" style="margin-top:12px">
         <div class="stat"><b id="pendingTotal">0</b><span>PENDIENTES</span></div>
@@ -1060,7 +1104,7 @@
       <div class="configActions">
         <button class="btn blue" onclick="syncConfigNow()">SINCRONIZAR AHORA</button>
         <button class="btn primary" style="margin-top:0" onclick="updatePageNow()">ACTUALIZAR PÁGINA</button>
-        <button class="btn gray" onclick="clearConfigCache()">LIMPIAR CACHÉ DE ESTE CELULAR</button>
+        <button class="btn gray" onclick="clearCacheNow()">BORRAR CACHÉ</button>
         <button class="btn gray" onclick="location.reload()">RECARGAR SIN BORRAR NADA</button>
       </div>
     </div>
@@ -1075,6 +1119,16 @@
         <button class="btn red" onclick="lockAdmin()">CERRAR CONFIGURACIÓN</button>
       </div>
       <input id="configImportFile" type="file" accept="application/json,.json" style="display:none" onchange="importConfigBackup(event)">
+    </div>
+
+    <div class="card">
+      <h2>Iniciar nuevos proyectos</h2>
+      <p class="configNote"><b>RESTABLECER VENTAS</b> borra todas las ventas, los pendientes y los registros, y las manillas vuelven a quedar DISPONIBLES para vender de nuevo. Se actualiza también en los otros dispositivos que tengan el enlace o la aplicación. Los eventos, las cuentas y la configuración quedan.</p>
+      <p class="configNote"><b>BORRAR CACHÉ</b> limpia la copia guardada en este celular y recarga la página fresca, sin borrar ventas ni datos.</p>
+      <div class="configActions">
+        <button class="btn red" onclick="resetSalesNow()">RESTABLECER VENTAS</button>
+        <button class="btn gray" onclick="clearCacheNow()">BORRAR CACHÉ</button>
+      </div>
     </div>
   </section>
 </main>
@@ -1156,7 +1210,7 @@ const COLORS=[
  ['Arcoíris acuarela','linear-gradient(135deg,#ff1027,#ffd84d 28%,#38b000 52%,#4361ee 76%,#ff00a8)','#fff'],['Tornasol escarchado','linear-gradient(135deg,#ffc8dd,#bde0fe 35%,#caffbf 62%,#fdffb6)','#263238']
 ].map(([name,value,text])=>({name,value,text}));
 const SECRET='CONTROL-MANILLAS-2026';
-const GOOGLE_CLIENT_ID='';
+const TU_MANILLA_SITE_URL='https://tumanillachecktiva.github.io/TuManillaChecktiva.com/';
 const TU_MANILLA_APP_ID='TU_MANILLA_CHECKTIVA';
 // ÚNICA NUBE DE TU MANILLA CHECKTIVA: proyecto Supabase nuevo y separado,
 // una sola tabla y una sola fila principal. No reutilizar la nube de otra aplicación.
@@ -1164,6 +1218,7 @@ const TU_MANILLA_CLOUD_URL='https://rrwyiouievintyakaeir.supabase.co';
 const TU_MANILLA_CLOUD_ANON_KEY='sb_publishable_7SHgitEKCjsEwUihZ5-05Q_tOjA_dGc';
 const TU_MANILLA_CLOUD_TABLE='tu_manilla_checktiva_sync';
 const TU_MANILLA_CLOUD_ROW_ID='principal-tu-manilla-checktiva';
+const TU_MANILLA_PENDING_BRIDGE_PREFIX='pendiente-tu-manilla-';
 (function migrateTuManillaStorage(){
   try{
     const suffixes=['accounts','app_config','batch_price_meta','batch_prices','batches','codes','current_account','custom_zones','device_id','lector_password_version','logs','logs_cleared_at','password_hashes','password_scheme_version','password_updated_at','payment_accounts','pending_messages','reader_config','reader_profile','sales','states','sync_updated_at'];
@@ -1183,8 +1238,8 @@ let scanner=null, scanLock=false, cameraStarting=false, cameraStream=null, camer
 
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const save=(k,v)=>{localStorage.setItem(k,JSON.stringify(v));if(k.startsWith('tmc_')&&!['tmc_sync_updated_at','tmc_device_id','tmc_current_account','tmc_sync_outbox'].includes(k))scheduleCloudPush(k)};
-let batches=load('tmc_batches',[]), codes=load('tmc_codes',[]), states=load('tmc_states',{}), logs=load('tmc_logs',[]), sales=load('tmc_sales',[]), pendingMessages=load('tmc_pending_messages',[]); let qrVisibleLimit=60,qrBatchFilter=''; let publicBatchId='',controlFilter='TODAS',batchPrices=load('tmc_batch_prices',{}),batchPriceMeta=load('tmc_batch_price_meta',{}),logsClearedAt=load('tmc_logs_cleared_at',0); customZones=load('tmc_custom_zones',[]); let accounts=load('tmc_accounts',[]), currentAccountId=localStorage.getItem('tmc_current_account')||'', accountMode='login', homeAccountMenuOpen=false, accountView='', pendingAccountView='', profileFormFor='', pendingFilter='TODOS'; let paymentAccounts=load('tmc_payment_accounts',{}), publicReceipt=null, currentReceiptSaleId='', publicCashPayment=false, salesPanelFilterType='ALL', salesPanelFilterValue='', editingPaymentAccountId='',pendingAdminAction='generate',pendingReservationBatchId='',editingBatchId='',projectPhotoDraft=null; readerMode=load('tmc_reader_mode','INGRESO'); readerZone=load('tmc_reader_zone','GEN'); selectedProfile=load('tmc_reader_profile',null); if(selectedProfile&&selectedProfile.zone)readerZone=selectedProfile.zone;
+const save=(k,v)=>{localStorage.setItem(k,JSON.stringify(v));if(k.startsWith('tmc_')&&!['tmc_sync_updated_at','tmc_device_id','tmc_current_account','tmc_sync_outbox','tmc_pending_bridge_seen'].includes(k))scheduleCloudPush(k)};
+let batches=load('tmc_batches',[]), codes=load('tmc_codes',[]), states=load('tmc_states',{}), logs=load('tmc_logs',[]), sales=load('tmc_sales',[]), pendingMessages=load('tmc_pending_messages',[]); let qrVisibleLimit=60,qrBatchFilter=''; let publicBatchId='',controlFilter='TODAS',batchPrices=load('tmc_batch_prices',{}),batchPriceMeta=load('tmc_batch_price_meta',{}),logsClearedAt=load('tmc_logs_cleared_at',0),salesResetAt=load('tmc_sales_reset_at',0); customZones=load('tmc_custom_zones',[]); let accounts=load('tmc_accounts',[]), currentAccountId=localStorage.getItem('tmc_current_account')||'', accountMode='login', homeAccountMenuOpen=false, accountView='', pendingAccountView='', profileFormFor='', pendingFilter='TODOS'; let paymentAccounts=load('tmc_payment_accounts',{}), publicReceipt=null, currentReceiptSaleId='', publicCashPayment=false, salesPanelFilterType='ALL', salesPanelFilterValue='', editingPaymentAccountId='',pendingAdminAction='generate',pendingReservationBatchId='',editingBatchId='',projectPhotoDraft=null; readerMode=load('tmc_reader_mode','INGRESO'); readerZone=load('tmc_reader_zone','GEN'); selectedProfile=load('tmc_reader_profile',null); if(selectedProfile&&selectedProfile.zone)readerZone=selectedProfile.zone;
 let readerConfig=load('tmc_reader_config',null);
 if(readerConfig){readerMode=readerConfig.mode||readerMode;readerZone=readerConfig.zone||readerZone;selectedProfile=readerConfig.profile||null;if(selectedProfile&&selectedProfile.zone)readerZone=selectedProfile.zone}
 else readerConfig={mode:readerMode,zone:readerZone,zones:[readerZone],multiZones:false,profile:selectedProfile,updatedAt:0,deviceId:''};
@@ -1405,7 +1460,7 @@ function mergeAccountRecords(a,b){
   return {...earliest,...latest,id:normalizeAccountId(latest.id||earliest.id),
     name:latest.name||earliest.name||'',email:latest.email||earliest.email||'',
     phone:latest.phone||earliest.phone||'',document:latest.document||earliest.document||'',
-    passHash:latest.passHash||earliest.passHash||'',createdAt,
+    passHash:latest.passHash||earliest.passHash||'',googleId:latest.googleId||earliest.googleId||'',authProvider:latest.authProvider||earliest.authProvider||'',avatarUrl:latest.avatarUrl||earliest.avatarUrl||'',createdAt,
     lastAccessAt:accessRecord.lastAccessAt||'',lastAccessMethod:accessRecord.lastAccessMethod||'',
     accessCount:Math.max(Number(a.accessCount||0),Number(b.accessCount||0)),
     lastPurchaseAt:purchaseRecord.lastPurchaseAt||'',lastSaleId:purchaseRecord.lastSaleId||'',
@@ -1425,10 +1480,95 @@ function accountSyncMessage(synced){
 }
 
 function setAccountMode(mode){accountMode=mode;renderAccount()}
+function googleReturnUrl(){
+  if(/^https?:$/.test(location.protocol)&&location.hostname) return location.origin+location.pathname;
+  return TU_MANILLA_SITE_URL;
+}
 function loginWithGoogle(){
   if(appConfig.maintenance&&!hasAdminAccess())return alert(appConfig.maintenanceMessage);
   if(!appConfig.googleLogin)return alert('El ingreso con Google está desactivado en Configuración.');
-  if(!GOOGLE_CLIENT_ID)return alert('El botón de Google ya quedó creado. Falta anclarlo con la cuenta de Google para que abra el selector de cuentas.');
+  if(!cloudReady())return alert('La nube de Tu Manilla Checktiva no está conectada para ingresar con Google.');
+  try{
+    localStorage.setItem('tmc_google_pending',JSON.stringify({
+      batchId:pendingReservationBatchId||publicBatchId||'',
+      view:pendingAccountView||'',
+      at:Date.now()
+    }));
+  }catch(e){}
+  const btn=$('googleLoginBtn');
+  if(btn){btn.disabled=true;const label=btn.querySelector('span');if(label)label.textContent='ABRIENDO CUENTAS DE GOOGLE...'}
+  const params=new URLSearchParams({
+    provider:'google',
+    redirect_to:googleReturnUrl(),
+    prompt:'select_account'
+  });
+  location.href=TU_MANILLA_CLOUD_URL+'/auth/v1/authorize?'+params.toString();
+}
+async function handleGoogleAuthCallback(){
+  const hashParams=new URLSearchParams(String(location.hash||'').replace(/^#/,'')); 
+  const queryParams=new URLSearchParams(location.search||'');
+  const accessToken=hashParams.get('access_token')||'';
+  const authError=hashParams.get('error_description')||hashParams.get('error')||queryParams.get('error_description')||queryParams.get('error')||'';
+  if(!accessToken&&!authError)return false;
+  try{history.replaceState(null,document.title,location.pathname)}catch(e){}
+  if(authError){
+    alert('No se pudo ingresar con Google. '+decodeURIComponent(String(authError).replace(/\+/g,' ')));
+    showTab('cuenta');
+    return true;
+  }
+  if(accountSubmitting)return true;
+  accountSubmitting=true;
+  try{
+    const response=await fetch(TU_MANILLA_CLOUD_URL+'/auth/v1/user',{
+      headers:{apikey:TU_MANILLA_CLOUD_ANON_KEY,Authorization:'Bearer '+accessToken}
+    });
+    if(!response.ok)throw new Error('google-user-'+response.status);
+    const googleUser=await response.json();
+    const meta=googleUser.user_metadata||{};
+    const email=String(googleUser.email||meta.email||'').trim();
+    const emailKey=email.toLowerCase();
+    const googleId=String(googleUser.id||'');
+    const name=String(meta.full_name||meta.name||email.split('@')[0]||'Cuenta de Google').trim();
+    const avatarUrl=String(meta.avatar_url||meta.picture||'');
+    await pollCloudSync(true);
+    let account=accounts.find(a=>(googleId&&String(a.googleId||'')===googleId)||(emailKey&&String(a.email||'').trim().toLowerCase()===emailKey));
+    const now=new Date().toISOString();
+    if(!account){
+      const id=normalizeAccountId('GOOGLE-'+googleId);
+      account={id,name,email,phone:'',document:'',passHash:'',googleId,authProvider:'GOOGLE',avatarUrl,createdAt:now,lastAccessAt:now,lastAccessMethod:'INGRESO CON GOOGLE',accessCount:0,lastPurchaseAt:'',lastSaleId:'',updatedAt:Date.now()};
+      accounts.push(account);
+    }else{
+      account.googleId=googleId||account.googleId||'';
+      account.authProvider='GOOGLE';
+      if(avatarUrl)account.avatarUrl=avatarUrl;
+      if(email&&!account.email)account.email=email;
+      if(name&&!account.name)account.name=name;
+    }
+    recordAccountAccess(account,'INGRESO CON GOOGLE');
+    currentAccountId=account.id;
+    localStorage.setItem('tmc_current_account',account.id);
+    let pending={};
+    try{pending=JSON.parse(localStorage.getItem('tmc_google_pending')||'{}')}catch(e){}
+    localStorage.removeItem('tmc_google_pending');
+    if(pending&&Date.now()-Number(pending.at||0)<30*60*1000){
+      pendingReservationBatchId=pending.batchId||'';
+      pendingAccountView=pending.view||'';
+    }
+    refreshAllViews();prefillReservationFromAccount();
+    const synced=await forceSyncNow('ingreso-google');
+    refreshAllViews();prefillReservationFromAccount();
+    if(!synced&&cloudReady())setSyncStatus('<b>Ingreso con Google guardado y en cola de envío.</b> La cuenta viajará sola a Registros de cuentas y Control de ventas al volver la conexión.');
+    alert('Sesión iniciada con Google como '+(account.email||account.name)+'. Ya puedes reservar tu manilla.');
+    if(pendingAccountView){const view=pendingAccountView;pendingAccountView='';openAccountView(view)}
+    else if(pendingReservationBatchId)continuePendingReservation();
+    else showTab('cuenta');
+  }catch(e){
+    alert('Google confirmó la cuenta, pero Tu Manilla Checktiva no pudo terminar de iniciar la sesión. Inténtalo otra vez.');
+    showTab('cuenta');
+  }finally{
+    accountSubmitting=false;
+  }
+  return true;
 }
 function accountSales(account){
   if(!account)return [];
@@ -1438,6 +1578,8 @@ function accountSales(account){
 
 function salePaidAmount(x){return Number(x.paidAmount??x.total??0)}
 function saleEntryValidated(x){return !!x&&x.status!=='CANCELADA'&&(x.entryValidated===true||(x.entryValidated===undefined&&x.deliveryStatus==='ENTREGADA'))}
+function saleCodeSuspendedFromUser(x){return !!x&&x.codeSuspendedFromUser===true}
+function saleCodeVisibilityButtonText(x){return saleCodeSuspendedFromUser(x)?'MOSTRAR CÓDIGO A USUARIO':'SUSPENDER CÓDIGO A USUARIO'}
 function saleReceiptReady(x){
   if(!x||x.status==='CANCELADA')return false;
   if(x.cashPayment||String(x.payment||'').includes('EFECTIVO')||x.paymentStatus==='CORTESIA')return true;
@@ -1458,6 +1600,7 @@ function saleReceiptStatusText(x){
 }
 function saleEntryValidationMessage(x){
   if(x&&x.entryCancelledByAdmin)return '❌ TU ENTRADA HA SIDO CANCELADA. Este código ya no es válido para ingresar.';
+  if(saleCodeSuspendedFromUser(x))return '🙈 CÓDIGO SUSPENDIDO A USUARIO. Administración ocultó la visibilidad de tu código en Mis manillas. Esta suspensión solo oculta la visibilidad; no cambia la validación del código.';
   if(saleEntryValidated(x))return x.entryValidationMessage||'✅ ENTRADA VALIDADA. Tu código ya está activo en tu cuenta.';
   return (x&&x.entryValidationMessage)||'🔒 CÓDIGO BLOQUEADO. Se activa cuando Administración oprima VALIDAR ENTRADA y ese mensaje llegue sincronizado a tu cuenta.';
 }
@@ -1482,17 +1625,19 @@ function pendingSaleInfo(x){
   const entryValidated=saleEntryValidated(x),receiptReady=saleReceiptReady(x);
   const claimPending=!cancelled&&!entryValidated;
   const kind=paymentStatus==='CORTESIA'?'MANILLA DE CORTESÍA':total>0&&paid>=total&&balance<=0?'MANILLA YA COMPRADA':paid>0?'RESERVA CON ABONO':'RESERVA';
-  return {total,paid,balance,paymentStatus,paymentPending,claimPending,kind,kindClass:kind.startsWith('MANILLA')?'good':'warnPill',claim:x.entryCancelledByAdmin?'ENTRADA CANCELADA':cancelled?'CANCELADA':entryValidated?'ENTRADA VALIDADA':'CÓDIGO BLOQUEADO · POR VALIDAR ENTRADA',claimClass:claimPending?'badPill':'good',isPending:!cancelled&&(paymentPending||claimPending),entryValidated,receiptReady};
+  const cashClaim=!!x.cashPayment||String(x.payment||'').includes('EFECTIVO');
+  const claimMode=cancelled?'CANCELADA':cashClaim?'RECLAMAR · PAGA EN EFECTIVO':total>0&&paid>=total&&balance<=0?'RECLAMAR YA PAGADO':paid>0?'RECLAMAR CON ABONO · SALDO POR PAGAR':'RECLAMAR · POR PAGAR';
+  return {total,paid,balance,paymentStatus,paymentPending,claimPending,kind,kindClass:kind.startsWith('MANILLA')?'good':'warnPill',claimMode,claimModeClass:cashClaim?'warnPill':claimMode==='RECLAMAR YA PAGADO'?'good':'infoPill',claim:x.entryCancelledByAdmin?'ENTRADA CANCELADA':cancelled?'CANCELADA':entryValidated?'ENTRADA VALIDADA':'CÓDIGO BLOQUEADO · POR VALIDAR ENTRADA',claimClass:claimPending?'badPill':'good',isPending:!cancelled&&(paymentPending||claimPending),entryValidated,receiptReady};
 }
 function pendingSnapshotForSale(sale){
-  return {id:sale.id,time:sale.time,batchId:sale.batchId,event:sale.event,type:sale.type,zone:sale.zone,mode:sale.mode,qty:sale.qty,total:sale.total,paidAmount:sale.paidAmount,balance:sale.balance,payment:sale.payment,cashPayment:!!sale.cashPayment,paymentAccountNumber:sale.paymentAccountNumber||'',receiptImage:sale.receiptImage?'SUBIDO':'',receiptName:sale.receiptName||'',receiptAmount:Number(sale.receiptAmount||0),receiptDetectedAmounts:Array.isArray(sale.receiptDetectedAmounts)?[...sale.receiptDetectedAmounts]:[],receiptAmountMatches:sale.receiptAmountMatches,receiptAnalysisStatus:sale.receiptAnalysisStatus||'',receiptAnalyzedAt:sale.receiptAnalyzedAt||'',receiptRequiredAtPurchase:sale.receiptRequiredAtPurchase,entryValidated:saleEntryValidated(sale),entryValidatedAt:sale.entryValidatedAt||'',entryDeactivatedAt:sale.entryDeactivatedAt||'',entryValidationUpdatedAt:Number(sale.entryValidationUpdatedAt||0),entryPreviousDeliveryStatus:sale.entryPreviousDeliveryStatus||'',entryValidationMessage:saleEntryValidationMessage(sale),entryCancelledByAdmin:!!sale.entryCancelledByAdmin,entryCancelledAt:sale.entryCancelledAt||'',paymentStatus:sale.paymentStatus,deliveryStatus:sale.deliveryStatus,deliveryMethod:sale.deliveryMethod,address:sale.address||'',status:sale.status,codes:[...(sale.codes||[])],client:sale.client,phone:sale.phone||'',document:sale.document||'',email:sale.email||'',accountId:sale.accountId||'',note:sale.note||'',source:'PUBLICA'};
+  return {id:sale.id,time:sale.time,batchId:sale.batchId,event:sale.event,type:sale.type,zone:sale.zone,mode:sale.mode,qty:sale.qty,total:sale.total,paidAmount:sale.paidAmount,balance:sale.balance,payment:sale.payment,cashPayment:!!sale.cashPayment,claimMode:pendingSaleInfo(sale).claimMode,paymentAccountNumber:sale.paymentAccountNumber||'',receiptImage:sale.receiptImage?'SUBIDO':'',receiptName:sale.receiptName||'',receiptAmount:Number(sale.receiptAmount||0),receiptDetectedAmounts:Array.isArray(sale.receiptDetectedAmounts)?[...sale.receiptDetectedAmounts]:[],receiptAmountMatches:sale.receiptAmountMatches,receiptAnalysisStatus:sale.receiptAnalysisStatus||'',receiptAnalyzedAt:sale.receiptAnalyzedAt||'',receiptRequiredAtPurchase:sale.receiptRequiredAtPurchase,entryValidated:saleEntryValidated(sale),entryValidatedAt:sale.entryValidatedAt||'',entryDeactivatedAt:sale.entryDeactivatedAt||'',entryValidationUpdatedAt:Number(sale.entryValidationUpdatedAt||0),entryPreviousDeliveryStatus:sale.entryPreviousDeliveryStatus||'',entryValidationMessage:saleEntryValidationMessage(sale),entryCancelledByAdmin:!!sale.entryCancelledByAdmin,entryCancelledAt:sale.entryCancelledAt||'',codeSuspendedFromUser:!!sale.codeSuspendedFromUser,codeVisibilityUpdatedAt:Number(sale.codeVisibilityUpdatedAt||0),codeSuspendedAt:sale.codeSuspendedAt||'',paymentStatus:sale.paymentStatus,deliveryStatus:sale.deliveryStatus,deliveryMethod:sale.deliveryMethod,address:sale.address||'',status:sale.status,codes:[...(sale.codes||[])],client:sale.client,phone:sale.phone||'',document:sale.document||'',email:sale.email||'',accountId:sale.accountId||'',note:sale.note||'',source:'PUBLICA'};
 }
 function createPendingMessage(sale){
   if(sale.source!=='PUBLICA')return null;
   const existing=pendingMessages.find(m=>m.saleId===sale.id);
   if(existing){syncPendingMessageForSale(sale);return existing}
   const info=pendingSaleInfo(sale);
-  const message={id:'PEND-'+sale.id,saleId:sale.id,time:sale.time,updatedAt:Date.now(),source:'COMPRAR Y RESERVAR',kind:info.kind,claim:info.claim,snapshot:pendingSnapshotForSale(sale)};
+  const message={id:'PEND-'+sale.id,saleId:sale.id,time:sale.time,updatedAt:Date.now(),source:'COMPRAR Y RESERVAR',kind:info.kind,claim:info.claim,claimMode:info.claimMode,snapshot:pendingSnapshotForSale(sale)};
   pendingMessages.unshift(message);
   return message;
 }
@@ -1501,8 +1646,8 @@ function syncPendingMessageForSale(sale){
   const message=pendingMessages.find(m=>m.saleId===sale.id);
   if(!message)return false;
   const info=pendingSaleInfo(sale),snapshot=pendingSnapshotForSale(sale);
-  if(message.source==='COMPRAR Y RESERVAR'&&message.kind===info.kind&&message.claim===info.claim&&JSON.stringify(message.snapshot||{})===JSON.stringify(snapshot))return false;
-  message.source='COMPRAR Y RESERVAR';message.kind=info.kind;message.claim=info.claim;message.snapshot=snapshot;message.updatedAt=Date.now();
+  if(message.source==='COMPRAR Y RESERVAR'&&message.kind===info.kind&&message.claim===info.claim&&message.claimMode===info.claimMode&&JSON.stringify(message.snapshot||{})===JSON.stringify(snapshot))return false;
+  message.source='COMPRAR Y RESERVAR';message.kind=info.kind;message.claim=info.claim;message.claimMode=info.claimMode;message.snapshot=snapshot;message.updatedAt=Date.now();
   return true;
 }
 function pendingEntries(){
@@ -1621,29 +1766,29 @@ function renderAccountPanels(account){
   if(accountView==='manillas'){
     const rows=accountWristbandRows(account);
     $('accountManillasList').innerHTML=rows.length?'<div class="accountWristGrid">'+rows.map((row,index)=>{
-      const x=row.sale,c=row.code,info=pendingSaleInfo(x),entryValidated=info.entryValidated,entryCancelled=!!x.entryCancelledByAdmin;
+      const x=row.sale,c=row.code,info=pendingSaleInfo(x),entryValidated=info.entryValidated,entryCancelled=!!x.entryCancelledByAdmin,codeSuspended=saleCodeSuspendedFromUser(x);
       return `<div class="qrCard ${x.status==='CANCELADA'||(c&&c.cancelled)?'cancelled':''}">
         <div class="qrPhoto">
           <div class="qrBand" style="background:${c?c.color:'#ffd84d'};color:${c?(c.colorText||'#fff'):'#000'}">${esc(x.type||'MANILLA')}</div>
           <div class="qrPermission">${esc(x.mode||'')}</div>
           <div class="qrZones">${esc(x.zone||'')}</div>
           <div class="qrEvent">${esc(x.event||'')}</div>
-          ${entryCancelled?`<div class="qrCancelled">${c?`<img src="${qrImageDataUrl(c.qr,360)}" alt="QR cancelado ${esc(row.codeText)}">`:''}<div class="qrCancelledX">✕</div></div><div class="qrCancelledNotice">❌ TU ENTRADA HA SIDO CANCELADA</div>`:entryValidated&&c?`<div class="qrImage"><img src="${qrImageDataUrl(c.qr,360)}" alt="QR ${esc(row.codeText)}"></div>`:entryValidated?'<div class="summary">Código enlazado, QR pendiente de sincronizar</div>':'<div class="qrLocked"><b>🔒 CÓDIGO BLOQUEADO</b><span>El QR se activa cuando Administración oprima VALIDAR ENTRADA.</span></div>'}
-          <div class="qrCodeText">${entryCancelled?'ENTRADA CANCELADA':entryValidated?esc(row.codeText):'CÓDIGO BLOQUEADO'}</div>
+          ${entryCancelled?`<div class="qrCancelled">${c?`<img src="${qrImageDataUrl(c.qr,360)}" alt="QR cancelado ${esc(row.codeText)}">`:''}<div class="qrCancelledX">✕</div></div><div class="qrCancelledNotice">❌ TU ENTRADA HA SIDO CANCELADA</div>`:codeSuspended?'<div class="qrLocked"><b>🙈 CÓDIGO SUSPENDIDO</b><span>Administración ocultó la visibilidad de este código en tu cuenta.</span></div>':entryValidated&&c?`<div class="qrImage"><img src="${qrImageDataUrl(c.qr,360)}" alt="QR ${esc(row.codeText)}"></div>`:entryValidated?'<div class="summary">Código enlazado, QR pendiente de sincronizar</div>':'<div class="qrLocked"><b>🔒 CÓDIGO BLOQUEADO</b><span>El QR se activa cuando Administración oprima VALIDAR ENTRADA.</span></div>'}
+          <div class="qrCodeText">${entryCancelled?'ENTRADA CANCELADA':codeSuspended?'CÓDIGO SUSPENDIDO':entryValidated?esc(row.codeText):'CÓDIGO BLOQUEADO'}</div>
         </div>
         <div class="pendingSpecs">
           ${x.status==='CANCELADA'?'<span class="statusPill badPill">CANCELADA</span>':`<span class="statusPill ${info.kindClass}">${info.kind}</span><span class="statusPill ${info.claimClass}">${info.claim}</span><span class="statusPill ${info.paymentPending?'warnPill':'good'}">${esc(x.paymentStatus||'PAGADO')}</span>`}
         </div>
         <span class="small">Folio ${esc(x.id||'')} · Entrega: ${esc(x.deliveryMethod||'')} · ${new Date(x.time).toLocaleString()}</span>
         <div class="summary" style="margin-top:10px">${esc(saleEntryValidationMessage(x))}</div>
-        ${entryCancelled?'<button class="btn downloadQR" disabled style="margin-top:12px">❌ ENTRADA CANCELADA</button>':entryValidated&&c?`<button class="btn downloadQR" onclick="downloadQRImage('${row.codeText}')" style="margin-top:12px">DESCARGAR ESTE QR PNG</button>`:c?'<button class="btn downloadQR" disabled style="margin-top:12px">🔒 QR BLOQUEADO</button>':''}
+        ${entryCancelled?'<button class="btn downloadQR" disabled style="margin-top:12px">❌ ENTRADA CANCELADA</button>':codeSuspended?'<button class="btn downloadQR" disabled style="margin-top:12px">🙈 CÓDIGO SUSPENDIDO</button>':entryValidated&&c?`<button class="btn downloadQR" onclick="downloadQRImage('${row.codeText}')" style="margin-top:12px">DESCARGAR ESTE QR PNG</button>`:c?'<button class="btn downloadQR" disabled style="margin-top:12px">🔒 QR BLOQUEADO</button>':''}
       </div>`;
     }).join('')+'</div>':'<p class="small">Todavía no tienes manillas enlazadas a esta cuenta. Cuando compres y reserves, aquí aparecen tus manillas; el QR se activa cuando Administración valide tu entrada.</p>';
   }
   if(accountView==='reservas'){
     const mine=accountSales(account);
     $('accountReservasList').innerHTML=mine.length?mine.map(x=>{
-      const info=pendingSaleInfo(x),entryValidated=info.entryValidated,entryCancelled=!!x.entryCancelledByAdmin;
+      const info=pendingSaleInfo(x),entryValidated=info.entryValidated,entryCancelled=!!x.entryCancelledByAdmin,codeSuspended=saleCodeSuspendedFromUser(x);
       return `<div class="item">
         <b>${x.qty} x ${esc(x.type)}</b> · ${esc(x.event)}
         <div class="pendingSpecs">
@@ -1654,8 +1799,8 @@ function renderAccountPanels(account){
         Total: ${money(info.total)} · Pagado: ${money(info.paid)} · Saldo: ${money(info.balance)} · Método: ${esc(x.payment||'')}${x.paymentAccountNumber?' · Cuenta: '+esc(x.paymentAccountNumber):''}<br>
         Comprobante: ${esc(saleReceiptStatusText(x))} · Entrega: ${esc(x.deliveryMethod||'')}${x.address?' · '+esc(x.address):''}<br>
         ${esc(saleEntryValidationMessage(x))}<br>
-        Códigos: ${entryCancelled?'❌ ENTRADA CANCELADA':entryValidated?esc((x.codes||[]).join(', ')||'sin código'):'🔒 BLOQUEADOS HASTA VALIDAR ENTRADA'}${x.note?' · Nota: '+esc(x.note):''}</span>
-        ${(x.codes||[]).length?`<div class="codeChips">${entryCancelled?'<button class="codeChip" disabled>✕ ENTRADA CANCELADA</button>':entryValidated?x.codes.map(code=>`<button class="codeChip" title="Descargar este QR en PNG" onclick="downloadQRImage('${code}')">⬇ ${code}</button>`).join(''):'<button class="codeChip" disabled>🔒 CÓDIGO BLOQUEADO</button>'}</div>`:''}
+        Códigos: ${entryCancelled?'❌ ENTRADA CANCELADA':codeSuspended?'🙈 SUSPENDIDO / OCULTO POR ADMINISTRACIÓN':entryValidated?esc((x.codes||[]).join(', ')||'sin código'):'🔒 BLOQUEADOS HASTA VALIDAR ENTRADA'}${x.note?' · Nota: '+esc(x.note):''}</span>
+        ${(x.codes||[]).length?`<div class="codeChips">${entryCancelled?'<button class="codeChip" disabled>✕ ENTRADA CANCELADA</button>':codeSuspended?'<button class="codeChip" disabled>🙈 CÓDIGO SUSPENDIDO</button>':entryValidated?x.codes.map(code=>`<button class="codeChip" title="Descargar este QR en PNG" onclick="downloadQRImage('${code}')">⬇ ${code}</button>`).join(''):'<button class="codeChip" disabled>🔒 CÓDIGO BLOQUEADO</button>'}</div>`:''}
       </div>`;
     }).join(''):'<p class="small">Todavía no tienes reservas enlazadas a esta cuenta.</p>';
   }
@@ -1664,8 +1809,8 @@ function renderAccountPanels(account){
 function prefillReservationFromAccount(){
   const account=currentAccount();if(!account)return;
   if($('publicClient')&&!$('publicClient').value)$('publicClient').value=account.name||'';
-  if($('publicPhone')&&!$('publicPhone').value)$('publicPhone').value=account.phone||account.id||'';
-  if($('publicDocument')&&!$('publicDocument').value)$('publicDocument').value=account.document||account.id||'';
+  if($('publicPhone')&&!$('publicPhone').value)$('publicPhone').value=account.phone||(String(account.id||'').startsWith('GOOGLE-')?'':account.id)||'';
+  if($('publicDocument')&&!$('publicDocument').value)$('publicDocument').value=account.document||(String(account.id||'').startsWith('GOOGLE-')?'':account.id)||'';
   if($('publicEmail')&&!$('publicEmail').value)$('publicEmail').value=account.email||'';
 }
 function renderAccount(){
@@ -1680,7 +1825,7 @@ function renderAccount(){
     const mine=accountSales(account);
     $('accountSummary').innerHTML='<b>Sesión iniciada</b><br>'+esc(account.name)+'<br><span class="small">Cédula/documento: '+esc(account.document||account.id||'')+' · Celular: '+esc(account.phone||account.id||'')+(account.email?' · '+esc(account.email):'')+'</span>'+
       '<br><br><b>Mis manillas enlazadas: '+mine.filter(x=>x.status!=='CANCELADA').length+'</b>'+
-      (mine.length?mine.slice(0,10).map(x=>'<br><span class="small">Folio '+esc(x.id||'')+' · '+x.qty+' x '+esc(x.type)+' · '+esc(x.event)+'<br>Códigos: '+esc((x.codes||[]).join(', ')||'sin código')+' · Pago: '+esc(x.paymentStatus||'')+' · Entrega: '+esc(x.status==='CANCELADA'?'CANCELADA':(x.deliveryStatus||''))+(Number(x.balance||0)>0?' · Saldo: '+money(x.balance):'')+'</span>').join(''):'<br><span class="small">Todavía no tienes compras o reservas enlazadas a esta cuenta.</span>');
+      (mine.length?mine.slice(0,10).map(x=>'<br><span class="small">Folio '+esc(x.id||'')+' · '+x.qty+' x '+esc(x.type)+' · '+esc(x.event)+'<br>Códigos: '+(x.entryCancelledByAdmin?'ENTRADA CANCELADA':saleCodeSuspendedFromUser(x)?'🙈 SUSPENDIDO / OCULTO':esc((x.codes||[]).join(', ')||'sin código'))+' · Pago: '+esc(x.paymentStatus||'')+' · Entrega: '+esc(x.status==='CANCELADA'?'CANCELADA':(x.deliveryStatus||''))+(Number(x.balance||0)>0?' · Saldo: '+money(x.balance):'')+'</span>').join(''):'<br><span class="small">Todavía no tienes compras o reservas enlazadas a esta cuenta.</span>');
   }
   renderAccountPanels(account);
   $('accountModeLogin').classList.toggle('selected',accountMode==='login');
@@ -2471,6 +2616,7 @@ async function downloadQRImage(code){
   const c=codes.find(x=>x.code===code);
   if(!c)return alert('No se encontró ese código');
   const linkedSale=c.saleId?sales.find(x=>x.id===c.saleId):null;
+  if(linkedSale&&saleCodeSuspendedFromUser(linkedSale)&&!hasAdminAccess()&&!hasPendientesAccess())return alert('🙈 Código suspendido a usuario. Administración ocultó la visibilidad de este código en tu cuenta.');
   if(((linkedSale&&!saleEntryValidated(linkedSale))||(!linkedSale&&['RESERVADA','VENDIDA','CORTESIA'].includes(codeSaleStatus(c))))&&!hasAdminAccess()&&!hasPendientesAccess())return alert('🔒 Código bloqueado. El QR se activa y se puede descargar cuando Administración oprima VALIDAR ENTRADA y ese mensaje llegue sincronizado a tu cuenta.');
 
   const canvas=document.createElement('canvas');canvas.width=900;canvas.height=1280;
@@ -3676,11 +3822,15 @@ async function reservePublicWristbandOnce(){
   }
   await savePurchaseLocalState(sale);
   queueSyncOutbox('purchase',sale.id);
+  const bridgeSynced=await pushPendingBridge(sale);
+  if(bridgeSynced)await resolveOwnPurchaseCodeConflict(sale);
   $('publicQty').value=1;$('publicClient').value='';$('publicPhone').value='';$('publicDocument').value='';$('publicEmail').value='';$('publicPaidAmount').value=0;publicCashPayment=false;clearPublicReceipt();$('publicAddress').value='';$('publicNote').value='';
   try{refreshAllViews()}catch(e){}
-  const purchaseSyncText=cloudReady()
-    ?'✅ Tu compra ya quedó generada y tu mensajito está viajando ahora a <b>PENDIENTES</b>, Control de ventas, Registros de ventas, Registros de cuentas y tu cuenta.<br>'
-    :'✅ Tu compra ya quedó generada. Tu mensajito quedó en <b>PENDIENTES</b> y enlazado con Control de ventas, Registros de ventas, Registros de cuentas y tu cuenta en este celular. Falta conectar la única nube para que llegue a los demás celulares.<br>';
+  const purchaseSyncText=bridgeSynced
+    ?'✅ Tu compra ya quedó generada y tu mensajito ya viajó por el puente y quedó sumado directamente en <b>PENDIENTES</b> de Administración con la información <b>'+pendingSaleInfo(sale).claimMode+'</b>, tu código y tus datos; también quedó enlazado con Control de ventas, Registros de ventas, Registros de cuentas y tu cuenta.<br>'
+    :cloudReady()
+      ?'✅ Tu compra ya quedó generada y tu mensajito quedó en cola del puente para viajar a <b>PENDIENTES</b> con la información <b>'+pendingSaleInfo(sale).claimMode+'</b> apenas vuelva la conexión; no tienes que comprarla otra vez.<br>'
+      :'✅ Tu compra ya quedó generada. Tu mensajito quedó en <b>PENDIENTES</b> y enlazado con Control de ventas, Registros de ventas, Registros de cuentas y tu cuenta en este celular. Falta conectar la única nube para que llegue a los demás celulares.<br>';
   const box=$('publicConfirmation');
   box.style.display='block';
   box.innerHTML='<b>Compra y reserva recibida</b><br>Folio: <b>'+reservationId+'</b><br>'+
@@ -3689,14 +3839,14 @@ async function reservePublicWristbandOnce(){
     'Método de pago: <b>'+esc(payment)+'</b>'+(depositAccount?' · Deposita a: <b>'+esc(depositAccount.number)+'</b>':'')+'<br>Comprobante: <b>'+esc(saleReceiptStatusText(sale))+'</b><br>'+
     (sale.total?'💰 Valor establecido: <b>'+money(sale.unitPrice)+' por manilla</b> · Total que pagas: <b>'+money(sale.total)+'</b> · Pagas ahora: <b>'+money(paidAmount)+'</b> · Saldo: <b>'+money(balance)+'</b><br>':'Precio por confirmar con la Administración.<br>')+
     'Entrega: <b>'+esc(deliveryMethod)+'</b>'+(address?' · '+esc(address):'')+'<br>'+
-    'Estado: <b>'+pendingSaleInfo(sale).kind+' · '+pendingSaleInfo(sale).claim+'</b><br>'+
+    'Estado: <b>'+pendingSaleInfo(sale).kind+' · '+pendingSaleInfo(sale).claimMode+' · '+pendingSaleInfo(sale).claim+'</b><br>'+
     purchaseSyncText+
     'La Administración confirma el pago y después oprime <b>VALIDAR ENTRADA</b>; ese mensaje viaja sincronizado a tu cuenta y activa tu código.';
   box.scrollIntoView({behavior:'smooth',block:'center'});
   forceSyncNow('compra-pendiente').then(purchaseSynced=>{
     try{refreshAllViews()}catch(e){}
-    if(purchaseSynced&&box.innerHTML.includes(reservationId)){
-      box.innerHTML=box.innerHTML.replace('está viajando ahora a','ya viajó y quedó sincronizado en');
+    if(purchaseSynced&&box.innerHTML.includes(reservationId)&&!bridgeSynced){
+      box.innerHTML=box.innerHTML.replace('quedó en cola del puente para viajar a','ya viajó por el puente y quedó sumado directamente en');
     }
   }).catch(()=>{});
 }
@@ -3756,11 +3906,12 @@ function renderPendientes(){
       <b>${isNew?'NUEVO PENDIENTE':info.isPending?'PENDIENTE':info.entryValidated?'ENTRADA VALIDADA':'MENSAJITO'} · Folio ${esc(x.id||'')}</b>
       <div class="pendingSpecs">
         <span class="statusPill ${info.kindClass}">${info.kind}</span>
+        <span class="statusPill ${info.claimModeClass}">${info.claimMode}</span>
         <span class="statusPill ${info.claimClass}">${info.claim}</span>
         <span class="statusPill ${info.paymentPending?'warnPill':'good'}">${esc(x.paymentStatus||'PAGADO')}</span>
         <span class="statusPill infoPill">${esc(x.deliveryStatus||'RESERVADA')}</span>
       </div>
-      <div class="pendingMessage">${message}<br><span class="small">${new Date(x.time).toLocaleString()} · ${info.kind} · ${info.claim}</span><br><b>${esc(saleEntryValidationMessage(x))}</b></div>
+      <div class="pendingMessage">${message}<br><span class="small">${new Date(x.time).toLocaleString()} · ${info.kind} · ${info.claimMode} · ${info.claim}</span><br><b>${esc(saleEntryValidationMessage(x))}</b></div>
       <b>${money(info.total)}</b> · ${x.qty} x ${esc(x.type)} · ${esc(x.event)}<br>
       <span class="small">Acceso: ${esc(x.zone||'')} · Permiso: ${esc(x.mode||'')}<br>
       Cliente: <b>${esc(x.client||'Sin nombre')}</b>${x.phone?' · Celular: '+esc(x.phone):''}${x.document?' · Documento: '+esc(x.document):''}${x.email?' · Correo: '+esc(x.email):''}${x.accountId?' · Cuenta: '+esc(x.accountId):''}<br>
@@ -3771,6 +3922,7 @@ function renderPendientes(){
         ${x.receiptImage&&x.receiptImage!=='SUBIDO'?`<button class="btn blue" onclick="viewReceipt('${x.id}')">VER COMPROBANTE</button>`:''}
         ${info.paymentPending?`<button class="btn blue" onclick="markSalePaid('${x.id}')">${info.balance>0?'MARCAR PAGADO':'CONFIRMAR PAGO'}</button>`:''}
         <button class="btn ${info.entryValidated?'red':'green'}" ${saleEntryValidationButtonDisabled(x)?'disabled':''} onclick="validateSaleEntry('${x.id}')">${esc(saleEntryValidationButtonText(x))}</button>
+        <button class="btn ${saleCodeSuspendedFromUser(x)?'blue':'gray'}" ${x.status==='CANCELADA'?'disabled':''} onclick="toggleSaleCodeVisibility('${x.id}')">${esc(saleCodeVisibilityButtonText(x))}</button>
         <button class="btn red" ${cancelEntryButtonDisabled(x)?'disabled':''} onclick="cancelControlSale('${x.id}')">${esc(cancelEntryButtonText(x))}</button>
       </div>`:'<div class="summary">Mensajito recibido en Pendientes. La compra completa se está sincronizando.</div><div class="row"><button class="btn green" disabled>VALIDAR ENTRADA · SINCRONIZANDO</button></div>'}
     </div>`;
@@ -3916,6 +4068,7 @@ function renderControlVentas(){
       <div class="codeChips">${(x.codes||[]).map(code=>`<button class="codeChip" title="Descargar este QR en PNG" onclick="downloadQRImage('${code}')">⬇ ${code}</button>`).join('')}</div>
       <div class="row">
         <button class="btn ${saleEntryValidated(x)?'red':'green'}" ${saleEntryValidationButtonDisabled(x)?'disabled':''} onclick="validateSaleEntry('${x.id}')">${esc(saleEntryValidationButtonText(x))}</button>
+        <button class="btn ${saleCodeSuspendedFromUser(x)?'blue':'gray'}" ${x.status==='CANCELADA'?'disabled':''} onclick="toggleSaleCodeVisibility('${x.id}')">${esc(saleCodeVisibilityButtonText(x))}</button>
         ${x.status!=='CANCELADA'&&x.receiptImage?`<button class="btn blue" onclick="viewReceipt('${x.id}')">VER COMPROBANTE</button>`:''}
         ${x.status!=='CANCELADA'&&(Number(x.balance||0)>0||String(x.paymentStatus||'').includes('POR CONFIRMAR'))?`<button class="btn blue" onclick="markSalePaid('${x.id}')">${Number(x.balance||0)>0?'MARCAR PAGADO':'CONFIRMAR PAGO'}</button>`:''}
         <button class="btn red" ${cancelEntryButtonDisabled(x)?'disabled':''} onclick="cancelControlSale('${x.id}')">${esc(cancelEntryButtonText(x))}</button>
@@ -4020,6 +4173,20 @@ async function toggleSaleEntry(id){
 }
 function validateSaleEntry(id){return toggleSaleEntry(id)}
 function markSaleDelivered(id){return toggleSaleEntry(id)}
+async function toggleSaleCodeVisibility(id){
+  const sale=sales.find(x=>x.id===id);if(!sale)return;
+  if(sale.status==='CANCELADA')return alert('Esta venta está cancelada; no se puede suspender ni mostrar el código.');
+  const nowMs=Date.now(),nowIso=new Date(nowMs).toISOString();
+  sale.codeSuspendedFromUser=!saleCodeSuspendedFromUser(sale);
+  sale.codeVisibilityUpdatedAt=nowMs;
+  sale.codeSuspendedAt=sale.codeSuspendedFromUser?nowIso:'';
+  sale.updatedAt=nowMs;
+  const synced=await refreshAfterSaleChange(id);
+  refreshAllViews();
+  alert(sale.codeSuspendedFromUser
+    ?(synced?'🙈 CÓDIGO SUSPENDIDO A USUARIO. Ya viajó sincronizado: en Mis manillas del usuario se ocultó el QR y el código. La validación del código NO se desactivó; el lector lo sigue validando igual. El mismo botón ahora dice MOSTRAR CÓDIGO A USUARIO.':'🙈 CÓDIGO SUSPENDIDO A USUARIO en este celular. Quedó en cola y al volver la conexión se oculta en Mis manillas del usuario. La validación del código NO se desactivó.')
+    :(synced?'👁️ CÓDIGO VISIBLE OTRA VEZ. Ya viajó sincronizado y el usuario vuelve a ver su QR y su código en Mis manillas. La validación nunca se desactivó.':'👁️ CÓDIGO VISIBLE OTRA VEZ en este celular. Quedó en cola y al volver la conexión el usuario vuelve a verlo en Mis manillas.'));
+}
 function markSalePaid(id){
   const sale=sales.find(x=>x.id===id);if(!sale)return;
   if(sale.status==='CANCELADA')return;
@@ -4457,6 +4624,7 @@ function reconcileLinkedState(){
   sales=sales.map(x=>{
     if(x.status==='CANCELADA'||!x.codes.length)return x;
     const ownsAll=x.codes.every(code=>{const owner=ownerByCode.get(code);return owner&&owner.id===x.id});
+    if(!ownsAll&&x.source==='PUBLICA'&&Date.now()-(Date.parse(x.time||'')||0)<180000)return x;
     return ownsAll?x:{...x,status:'CANCELADA',balance:0,paymentStatus:'CANCELADA POR CÓDIGO DUPLICADO',note:((x.note||'')+' [El mismo QR ya estaba asignado en otra compra sincronizada; revisar devolución.]').trim(),updatedAt:Date.now()};
   });
   const activeOwnerByCode=new Map();
@@ -4700,6 +4868,26 @@ async function clearOnlyTuManillaCache(){
     await Promise.all(regs.filter(reg=>/tu[-_ ]?manilla/i.test(new URL(reg.scope).pathname)).map(reg=>reg.unregister()));
   }
 }
+async function clearCacheNow(){
+  if(!confirm('¿Borrar la caché de Tu Manilla Checktiva en este celular? La página se recarga fresca. No se borran ventas, eventos, cuentas ni configuración.'))return;
+  try{await clearOnlyTuManillaCache()}catch(e){}
+  const url=new URL(location.href);url.searchParams.set('actualizado',Date.now());location.replace(url.toString());
+}
+async function resetSalesNow(){
+  if(!confirm('¿RESTABLECER VENTAS para iniciar nuevos proyectos? Se borran TODAS las ventas, los pendientes y los registros de ventas y lecturas, y las manillas vuelven a quedar DISPONIBLES. Esto se actualiza también en los otros dispositivos que tengan el enlace o la aplicación. Los eventos, las cuentas y la configuración quedan.'))return;
+  if(!confirm('Confirmación final: las ventas y pendientes actuales se borran en todos los dispositivos y no se pueden recuperar. ¿Seguro?'))return;
+  salesResetAt=Date.now();
+  logsClearedAt=Math.max(Number(logsClearedAt||0),salesResetAt);
+  sales=[];pendingMessages=[];logs=[];states={};
+  codes=codes.map(c=>c.deleted||c.cancelled?c:{...c,saleStatus:'DISPONIBLE',buyer:'',saleId:'',soldAt:'',updatedAt:salesResetAt});
+  syncOutbox=[];pendingBridgeSeen={};savePendingBridgeSeen();
+  save('tmc_sales_reset_at',salesResetAt);save('tmc_logs_cleared_at',logsClearedAt);
+  save('tmc_sales',sales);save('tmc_pending_messages',pendingMessages);save('tmc_logs',logs);save('tmc_states',states);save('tmc_codes',codes);save('tmc_sync_outbox',syncOutbox);
+  syncUpdatedAt=Date.now();save('tmc_sync_updated_at',syncUpdatedAt);
+  refreshAllViews();
+  const synced=await forceSyncNow('restablecer-ventas');
+  alert(synced?'Ventas restablecidas. La tabla quedó limpia y actualizada en la nube para todos los dispositivos. Ya puedes iniciar nuevos proyectos y nuevas ventas.':'Ventas restablecidas en este celular. Quedó pendiente subir el reinicio a la nube; revisa internet y oprime SINCRONIZAR AHORA para que se actualice en los otros dispositivos.');
+}
 async function clearConfigCache(){
   try{
     await clearOnlyTuManillaCache();
@@ -4742,12 +4930,12 @@ function refreshAllViews(options={}){
   populatePaymentMethods();buildChips();updateSummary();renderAdminProjects();updateEditingProjectUI();renderCodes();if(!options.skipQR)renderEventQRs();renderControlVentas();renderAdminMovedFunctions();renderPublicReservation();renderPendientes();renderVentas();renderLogs();updateStats();renderAccount();renderReaderOrder();renderConfig();
 }
 function collectSyncData(){
-  return {app:TU_MANILLA_APP_ID,version:3,updatedAt:syncUpdatedAt||Date.now(),deviceId:syncDeviceId,batches,codes,states,logs,logsClearedAt,sales,pendingMessages,batchPrices,batchPriceMeta,customZones,accounts,paymentAccounts,readerConfig:getReaderConfig(),passwordSchemeVersion:PASSWORD_SCHEME_VERSION,lectorPasswordVersion:LECTOR_PASSWORD_VERSION,passwordHashes:normalizePasswordHashes(passwordHashes),passwordUpdatedAt:normalizePasswordUpdatedAt(passwordUpdatedAt),appConfig:normalizeAppConfig(appConfig)};
+  return {app:TU_MANILLA_APP_ID,version:3,updatedAt:syncUpdatedAt||Date.now(),deviceId:syncDeviceId,batches,codes,states,logs,logsClearedAt,salesResetAt,sales,pendingMessages,batchPrices,batchPriceMeta,customZones,accounts,paymentAccounts,readerConfig:getReaderConfig(),passwordSchemeVersion:PASSWORD_SCHEME_VERSION,lectorPasswordVersion:LECTOR_PASSWORD_VERSION,passwordHashes:normalizePasswordHashes(passwordHashes),passwordUpdatedAt:normalizePasswordUpdatedAt(passwordUpdatedAt),appConfig:normalizeAppConfig(appConfig)};
 }
 function saveLocalSyncData(data){
   suppressCloudPush=true;
   save('tmc_batches',batches);save('tmc_codes',codes);save('tmc_states',states);save('tmc_logs',logs);save('tmc_sales',sales);save('tmc_pending_messages',pendingMessages);
-  save('tmc_batch_prices',batchPrices);save('tmc_batch_price_meta',batchPriceMeta);save('tmc_logs_cleared_at',logsClearedAt);save('tmc_custom_zones',customZones);save('tmc_accounts',accounts);save('tmc_payment_accounts',paymentAccounts);
+  save('tmc_batch_prices',batchPrices);save('tmc_batch_price_meta',batchPriceMeta);save('tmc_logs_cleared_at',logsClearedAt);save('tmc_sales_reset_at',salesResetAt);save('tmc_custom_zones',customZones);save('tmc_accounts',accounts);save('tmc_payment_accounts',paymentAccounts);
   save('tmc_password_scheme_version',PASSWORD_SCHEME_VERSION);save('tmc_lector_password_version',LECTOR_PASSWORD_VERSION);save('tmc_password_hashes',passwordHashes);save('tmc_password_updated_at',passwordUpdatedAt);save('tmc_app_config',appConfig);
   suppressCloudPush=false;
 }
@@ -4762,6 +4950,15 @@ function applySyncData(data){
   batchPrices=data.batchPrices&&typeof data.batchPrices==='object'?data.batchPrices:{};
   batchPriceMeta=data.batchPriceMeta&&typeof data.batchPriceMeta==='object'?data.batchPriceMeta:{};
   logsClearedAt=Number(data.logsClearedAt||0);
+  salesResetAt=Number(data.salesResetAt||0);
+  if(salesResetAt){
+    sales=sales.filter(x=>!(Date.parse(x.time||'')<=salesResetAt));
+    pendingMessages=pendingMessages.filter(x=>!(Date.parse(x.time||(x.snapshot&&x.snapshot.time)||'')<=salesResetAt));
+    logs=logs.filter(x=>!(Date.parse(x.time||'')<=salesResetAt));
+    states=Object.fromEntries(Object.entries(states).filter(([,st])=>!(Date.parse((st&&st.last)||'')<=salesResetAt)));
+    const activeCodes=new Set(sales.filter(x=>x.status!=='CANCELADA').flatMap(x=>x.codes||[]));
+    codes=codes.map(c=>!c.deleted&&!c.cancelled&&!activeCodes.has(c.code)&&['RESERVADA','VENDIDA','CORTESIA','ENTREGADA'].includes(c.saleStatus)?{...c,saleStatus:'DISPONIBLE',buyer:'',saleId:'',soldAt:''}:c);
+  }
   customZones=Array.isArray(data.customZones)?data.customZones:[];
   accounts=Array.isArray(data.accounts)?data.accounts:[];
   paymentAccounts=Object.fromEntries(PAYMENT_METHODS.map(method=>[method,normalizePaymentAccountList(data.paymentAccounts&&data.paymentAccounts[method],method)]));
@@ -4785,6 +4982,7 @@ function mergeSyncData(local,remote){
   if(!local)return remote;
   const newer=Number(remote.updatedAt||0)>Number(local.updatedAt||0)?remote:local;
   const older=newer===remote?local:remote;
+  const mergedSalesResetAt=Math.max(Number(local.salesResetAt||0),Number(remote.salesResetAt||0));
   const mergedSales=mergeById(local.sales,remote.sales,x=>x.id,(a,b)=>{
     const aTime=Number(a.updatedAt||Date.parse(a.time||'')||0),bTime=Number(b.updatedAt||Date.parse(b.time||'')||0);
     const latest=bTime>=aTime?b:a,earliest=latest===b?a:b;
@@ -4792,6 +4990,8 @@ function mergeSyncData(local,remote){
     const paidAmount=Number(latest.paidAmount??earliest.paidAmount??0);
     const aEntryTime=Number(a.entryValidationUpdatedAt||0),bEntryTime=Number(b.entryValidationUpdatedAt||0);
     const entrySource=aEntryTime===bEntryTime?latest:(bEntryTime>aEntryTime?b:a);
+    const aVisibilityTime=Number(a.codeVisibilityUpdatedAt||0),bVisibilityTime=Number(b.codeVisibilityUpdatedAt||0);
+    const visibilitySource=aVisibilityTime===bVisibilityTime?latest:(bVisibilityTime>aVisibilityTime?b:a);
     const cancelSource=a.entryCancelledByAdmin&&b.entryCancelledByAdmin?(Date.parse(b.entryCancelledAt||'')>=Date.parse(a.entryCancelledAt||'')?b:a):a.entryCancelledByAdmin?a:b.entryCancelledByAdmin?b:null;
     const entryCancelledByAdmin=!!cancelSource;
     const entryValidated=!entryCancelledByAdmin&&(entrySource.entryValidated===true||(entrySource.entryValidated===undefined&&entrySource.deliveryStatus==='ENTREGADA'));
@@ -4807,11 +5007,12 @@ function mergeSyncData(local,remote){
       entryValidated,entryValidatedAt:entrySource.entryValidatedAt||'',entryDeactivatedAt:entrySource.entryDeactivatedAt||'',
       entryValidationUpdatedAt:Math.max(aEntryTime,bEntryTime),entryPreviousDeliveryStatus,
       entryCancelledByAdmin,entryCancelledAt:cancelSource?cancelSource.entryCancelledAt||'':'',
+      codeSuspendedFromUser:!!visibilitySource.codeSuspendedFromUser,codeVisibilityUpdatedAt:Math.max(aVisibilityTime,bVisibilityTime),codeSuspendedAt:visibilitySource.codeSuspendedAt||'',
       entryValidationMessage:entryCancelledByAdmin?'❌ TU ENTRADA HA SIDO CANCELADA. Este código ya no es válido para ingresar.':entrySource.entryValidationMessage||(entryValidated?'✅ ENTRADA VALIDADA. Tu código ya está activo en tu cuenta.':'🔒 CÓDIGO BLOQUEADO. Se activa cuando Administración oprima VALIDAR ENTRADA y ese mensaje llegue sincronizado a tu cuenta.'),
       deliveryStatus:entryCancelledByAdmin||latest.status==='CANCELADA'?latest.deliveryStatus:entryValidated?'ENTREGADA':(latest.deliveryStatus==='ENTREGADA'?(entryPreviousDeliveryStatus&&entryPreviousDeliveryStatus!=='ENTREGADA'?entryPreviousDeliveryStatus:(latest.source==='PUBLICA'?'RESERVADA':latest.paymentStatus==='CORTESIA'?'CORTESIA':'VENDIDA')):latest.deliveryStatus),
       accountId:latest.accountId||earliest.accountId||'',paymentAccountId:latest.paymentAccountId||earliest.paymentAccountId||'',
       paymentAccountNumber:latest.paymentAccountNumber||earliest.paymentAccountNumber||''};
-  }).sort((a,b)=>String(b.time||'').localeCompare(String(a.time||'')));
+  }).filter(x=>!mergedSalesResetAt||!(Date.parse(x.time||'')<=mergedSalesResetAt)).sort((a,b)=>String(b.time||'').localeCompare(String(a.time||'')));
   const activeSaleByCode=new Map();
   [...mergedSales].filter(x=>x.status!=='CANCELADA').sort((a,b)=>String(a.time||'').localeCompare(String(b.time||''))).forEach(sale=>(sale.codes||[]).forEach(code=>{if(!activeSaleByCode.has(code))activeSaleByCode.set(code,sale)}));
   const mergedBatches=mergeById(local.batches,remote.batches,x=>x.id,(a,b)=>{
@@ -4844,7 +5045,7 @@ function mergeSyncData(local,remote){
   });
   const mergedLogsClearedAt=Math.max(Number(local.logsClearedAt||0),Number(remote.logsClearedAt||0));
   const mergedLogs=mergeById(local.logs,remote.logs,x=>[x.time,x.code,x.result,x.reason,x.readerMode,x.zone].join('|'),(a,b)=>b)
-    .filter(l=>Date.parse(l.time||'')>mergedLogsClearedAt)
+    .filter(l=>Date.parse(l.time||'')>Math.max(mergedLogsClearedAt,mergedSalesResetAt))
     .sort((a,b)=>String(b.time||'').localeCompare(String(a.time||''))).slice(0,5000);
   const localReader=normalizeReaderConfig(local.readerConfig),remoteReader=normalizeReaderConfig(remote.readerConfig);
   const localPasswordsCurrent=local.passwordSchemeVersion===PASSWORD_SCHEME_VERSION,remotePasswordsCurrent=remote.passwordSchemeVersion===PASSWORD_SCHEME_VERSION;
@@ -4866,10 +5067,10 @@ function mergeSyncData(local,remote){
     deviceId:newer.deviceId||syncDeviceId,
     batches:mergedBatches,
     codes:mergedCodes,
-    states:mergedStates,
+    states:mergedSalesResetAt?Object.fromEntries(Object.entries(mergedStates).filter(([,st])=>!(Date.parse((st&&st.last)||'')<=mergedSalesResetAt))):mergedStates,
     logs:mergedLogs,
     sales:mergedSales,
-    pendingMessages:mergeById(local.pendingMessages,remote.pendingMessages,x=>x.id,(a,b)=>Number(b.updatedAt||Date.parse(b.time||'')||0)>=Number(a.updatedAt||Date.parse(a.time||'')||0)?{...a,...b}:{...b,...a}).sort((a,b)=>String(b.time||'').localeCompare(String(a.time||''))),
+    pendingMessages:mergeById(local.pendingMessages,remote.pendingMessages,x=>x.id,(a,b)=>Number(b.updatedAt||Date.parse(b.time||'')||0)>=Number(a.updatedAt||Date.parse(a.time||'')||0)?{...a,...b}:{...b,...a}).filter(x=>!mergedSalesResetAt||!(Date.parse(x.time||(x.snapshot&&x.snapshot.time)||'')<=mergedSalesResetAt)).sort((a,b)=>String(b.time||'').localeCompare(String(a.time||''))),
     batchPrices:Object.fromEntries([...new Set([...Object.keys(local.batchPrices||{}),...Object.keys(remote.batchPrices||{})])].map(id=>{
       const localTime=Number(((local.batchPriceMeta||{})[id]||{}).updatedAt||0),remoteTime=Number(((remote.batchPriceMeta||{})[id]||{}).updatedAt||0);
       const useRemote=remoteTime>localTime||(remoteTime===localTime&&newer===remote);
@@ -4880,6 +5081,7 @@ function mergeSyncData(local,remote){
       return [id,Number(b.updatedAt||0)>Number(a.updatedAt||0)?b:a];
     })),
     logsClearedAt:mergedLogsClearedAt,
+    salesResetAt:mergedSalesResetAt,
     customZones:mergeById(local.customZones,remote.customZones,x=>x.code,(a,b)=>b),
     accounts:mergeById(local.accounts,remote.accounts,x=>normalizeAccountId(x.id),mergeAccountRecords).sort((a,b)=>String(b.lastAccessAt||b.createdAt||'').localeCompare(String(a.lastAccessAt||a.createdAt||''))),
     paymentAccounts:Object.fromEntries(PAYMENT_METHODS.map(method=>{
@@ -4906,7 +5108,7 @@ function setSyncStatus(html){
   ['syncStatusLector','syncStatusAdminLecturas','syncStatusAdmin'].forEach(id=>{if($(id))$(id).innerHTML=html});
 }
 function defaultSyncStatus(){
-  if(cloudReady())setSyncStatus('<b>Única nube separada de Tu Manilla Checktiva anclada.</b> Administrador, Pendientes, Administrador de lecturas, Lector, Reservar manilla, Mi cuenta, Manillas, QRs, Control de ventas, Registros y Registros de ventas comparten una sola base en todos los celulares.');
+  if(cloudReady())setSyncStatus('<b>Única nube separada de Tu Manilla Checktiva anclada.</b> Administrador, Pendientes, Administrador de lecturas, Lector, Reservar manilla, Mi cuenta, Manillas, QRs, Control de ventas, Registros y Registros de ventas comparten una sola base en todos los celulares, tablets y computadores, y cada COMPRAR Y RESERVAR viaja por el puente directo a Pendientes.');
   else setSyncStatus('<b>Sistema nuevo de Tu Manilla Checktiva activo en este celular.</b> Todo quedó enlazado en una sola base: lote, códigos, QRs, precio, cuenta de pago, cuenta del cliente, compra, mensajito de Pendientes, entrega, lectura y registros se actualizan entre casillas. Falta conectar su única nube nueva y separada para que esa misma base llegue a todos los celulares.');
 }
 
@@ -4933,6 +5135,7 @@ function clearConfirmedSyncOutbox(data){
 }
 async function forceSyncNow(reason){
   if(!cloudReady()){syncDirty=true;defaultSyncStatus();return false}
+  await pushPendingBridgeOutbox();
   for(let attempt=0;attempt<3;attempt++){
     let waits=0;
     while(cloudSyncBusy&&waits<75){await new Promise(resolve=>setTimeout(resolve,200));waits++}
@@ -4962,7 +5165,7 @@ async function cloudRequest(path,options={}){
       signal:controller?controller.signal:undefined,
       headers:{apikey:TU_MANILLA_CLOUD_ANON_KEY,...(TU_MANILLA_CLOUD_ANON_KEY.startsWith('sb_')?{}:{Authorization:'Bearer '+TU_MANILLA_CLOUD_ANON_KEY}),'Content-Type':'application/json',...(options.headers||{})}
     });
-    if(!res.ok)throw new Error('Nube respondió '+res.status);
+    if(!res.ok){const errText=await res.text().catch(()=>'');throw new Error('Nube respondió '+res.status+(errText?': '+errText.slice(0,180):''))}
     const text=await res.text();
     return text?JSON.parse(text):null;
   }finally{if(timer)clearTimeout(timer)}
@@ -4973,10 +5176,142 @@ async function pullCloudData(){
   if(data&&data.app&&data.app!==TU_MANILLA_APP_ID)throw new Error('La nube conectada pertenece a otra aplicación');
   return data;
 }
+function stableSyncStringify(value){
+  if(value===null||typeof value!=='object')return JSON.stringify(value);
+  if(Array.isArray(value))return '['+value.map(stableSyncStringify).join(',')+']';
+  return '{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+stableSyncStringify(value[key])).join(',')+'}';
+}
 function syncDataSignature(data){
   if(!data)return '';
   const copy={...data};delete copy.updatedAt;delete copy.deviceId;
-  return JSON.stringify(copy);
+  return stableSyncStringify(copy);
+}
+let pendingBridgeBusy=false;
+let pendingBridgeSeen=load('tmc_pending_bridge_seen',{});
+if(!pendingBridgeSeen||typeof pendingBridgeSeen!=='object'||Array.isArray(pendingBridgeSeen))pendingBridgeSeen={};
+function savePendingBridgeSeen(){try{localStorage.setItem('tmc_pending_bridge_seen',JSON.stringify(pendingBridgeSeen))}catch(e){}}
+function cloneSyncValue(value){return value===undefined?undefined:JSON.parse(JSON.stringify(value))}
+function pendingBridgeRowId(saleId){return TU_MANILLA_PENDING_BRIDGE_PREFIX+String(saleId)}
+function pendingBridgePayload(sale,light=false){
+  let message=pendingMessages.find(m=>m.saleId===sale.id);
+  if(!message)message=createPendingMessage(sale);else syncPendingMessageForSale(sale);
+  message=pendingMessages.find(m=>m.saleId===sale.id)||message;
+  const saleCopy=cloneSyncValue(sale);
+  if(light&&saleCopy.receiptImage&&String(saleCopy.receiptImage).startsWith('data:image'))saleCopy.receiptImage='SUBIDO';
+  const account=sale.accountId?accounts.find(a=>normalizeAccountId(a.id)===normalizeAccountId(sale.accountId)):null;
+  const batch=batches.find(b=>b.id===sale.batchId)||null;
+  const batchCopy=batch?cloneSyncValue(batch):null;
+  if(batchCopy&&batchCopy.photo&&String(batchCopy.photo).startsWith('data:image'))batchCopy.photo='';
+  const assignedCodes=codes.filter(c=>(sale.codes||[]).includes(c.code));
+  return {app:TU_MANILLA_APP_ID,version:1,type:'PENDIENTE_COMPRA',updatedAt:Date.now(),deviceId:syncDeviceId,
+    claimMode:pendingSaleInfo(sale).claimMode,sale:saleCopy,pendingMessage:cloneSyncValue(message),
+    account:account?cloneSyncValue(account):null,batch:batchCopy,codes:cloneSyncValue(assignedCodes)};
+}
+async function pushPendingBridge(sale){
+  if(!cloudReady()||!sale||sale.source!=='PUBLICA')return false;
+  const rowId=pendingBridgeRowId(sale.id);
+  for(const light of [false,false,true]){
+    try{
+      const payload=pendingBridgePayload(sale,light);
+      await cloudRequest(TU_MANILLA_CLOUD_TABLE+'?on_conflict=id',{
+        method:'POST',
+        headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+        body:JSON.stringify({id:rowId,data:payload,updated_at:new Date(payload.updatedAt).toISOString(),device_id:syncDeviceId})
+      });
+      const rows=await cloudRequest(TU_MANILLA_CLOUD_TABLE+'?id=eq.'+encodeURIComponent(rowId)+'&select=id,data,updated_at');
+      const verify=rows&&rows[0]?rows[0]:null;
+      if(verify&&verify.data&&verify.data.type==='PENDIENTE_COMPRA'&&verify.data.sale&&verify.data.sale.id===sale.id&&verify.data.pendingMessage&&verify.data.pendingMessage.saleId===sale.id){
+        pendingBridgeSeen[rowId]=verify.updated_at||payload.updatedAt;savePendingBridgeSeen();return true;
+      }
+    }catch(e){}
+  }
+  return false;
+}
+async function pushPendingBridgeOutbox(){
+  const ids=[...new Set(syncOutbox.filter(item=>item.type==='purchase'||item.type==='sale').map(item=>item.id))];
+  let ok=true;
+  for(const id of ids){
+    const sale=sales.find(x=>x.id===id);
+    if(sale&&sale.source==='PUBLICA'&&!(await pushPendingBridge(sale)))ok=false;
+  }
+  return ok;
+}
+async function resolveOwnPurchaseCodeConflict(sale){
+  if(!cloudReady()||!sale||sale.source!=='PUBLICA'||!(sale.codes||[]).length)return;
+  let cleanChecks=0;
+  for(let attempt=0;attempt<18;attempt++){
+    try{
+      const mine=sales.find(x=>x.id===sale.id)||sale;
+      const rows=await cloudRequest(TU_MANILLA_CLOUD_TABLE+'?id=like.'+encodeURIComponent(TU_MANILLA_PENDING_BRIDGE_PREFIX+'%')+'&select=id,data,updated_at&order=updated_at.desc&limit=500');
+      const others=(Array.isArray(rows)?rows:[]).map(row=>row&&row.data&&row.data.sale).filter(x=>x&&x.id!==mine.id&&x.status!=='CANCELADA');
+      const myKey=String(mine.time||'')+'|'+String(mine.id);
+      const earlierTaken=new Set(),allTaken=new Set();
+      others.forEach(x=>(x.codes||[]).forEach(code=>{allTaken.add(code);if((String(x.time||'')+'|'+String(x.id))<myKey)earlierTaken.add(code)}));
+      if(!(mine.codes||[]).some(code=>earlierTaken.has(code))){
+        sale.codes=(mine.codes||[]).slice();
+        cleanChecks++;
+        if(cleanChecks>=4)return;
+        await new Promise(resolve=>setTimeout(resolve,650));
+        continue;
+      }
+      cleanChecks=0;
+      const keep=(mine.codes||[]).filter(code=>!earlierTaken.has(code));
+      const need=(mine.codes||[]).length-keep.length;
+      const free=availableCodes(mine.batchId).map(c=>c.code).filter(code=>!allTaken.has(code)&&!keep.includes(code));
+      if(free.length<need)return;
+      const oldCodes=mine.codes.slice();
+      mine.codes=[...keep,...free.slice(0,need)];
+      mine.updatedAt=Date.now();
+      sale.codes=mine.codes.slice();
+      codes=codes.map(c=>{
+        if(mine.codes.includes(c.code))return {...c,saleStatus:'RESERVADA',buyer:mine.client,saleId:mine.id,soldAt:mine.time};
+        if(oldCodes.includes(c.code)&&c.saleId===mine.id)return {...c,saleStatus:'DISPONIBLE',buyer:'',saleId:'',soldAt:''};
+        return c;
+      });
+      syncPendingMessageForSale(mine);
+      await savePurchaseLocalState(mine);
+      await pushPendingBridge(mine);
+      await new Promise(resolve=>setTimeout(resolve,150+Math.random()*400));
+    }catch(e){return}
+  }
+}
+function mergePendingBridgeData(rows){
+  if(salesResetAt)rows=(rows||[]).filter(row=>{const sale=row&&row.data&&row.data.sale;return !sale||!(Date.parse(sale.time||'')<=salesResetAt)});
+  let changed=false;
+  (rows||[]).forEach(row=>{
+    const data=row&&row.data;
+    if(!data||data.app!==TU_MANILLA_APP_ID||data.type!=='PENDIENTE_COMPRA'||!data.sale||!data.pendingMessage)return;
+    const local=collectSyncData();
+    const remote={...local,updatedAt:Math.max(Date.now(),Number(data.updatedAt||0)),deviceId:data.deviceId||syncDeviceId,
+      sales:[data.sale],pendingMessages:[data.pendingMessage],accounts:data.account?[data.account]:[],
+      batches:data.batch?[data.batch]:[],codes:Array.isArray(data.codes)?data.codes:[]};
+    const merged=mergeSyncData(local,remote);
+    if(syncDataSignature(merged)!==syncDataSignature(local)){applySyncData(merged);changed=true}
+    pendingBridgeSeen[row.id]=row.updated_at||data.updatedAt;
+  });
+  savePendingBridgeSeen();
+  return changed;
+}
+async function pullPendingBridge(){
+  if(!cloudReady()||pendingBridgeBusy)return false;
+  pendingBridgeBusy=true;
+  try{
+    const index=await cloudRequest(TU_MANILLA_CLOUD_TABLE+'?id=like.'+encodeURIComponent(TU_MANILLA_PENDING_BRIDGE_PREFIX+'%')+'&select=id,updated_at&order=updated_at.desc&limit=500');
+    const toFetch=(Array.isArray(index)?index:[]).filter(row=>{
+      if(!row||!row.id)return false;
+      const saleId=String(row.id).slice(TU_MANILLA_PENDING_BRIDGE_PREFIX.length);
+      return pendingBridgeSeen[row.id]!==row.updated_at||!sales.some(x=>x.id===saleId)||!pendingMessages.some(m=>m.saleId===saleId);
+    });
+    if(!toFetch.length)return false;
+    const rows=await Promise.all(toFetch.map(row=>cloudRequest(TU_MANILLA_CLOUD_TABLE+'?id=eq.'+encodeURIComponent(row.id)+'&select=id,data,updated_at').then(found=>found&&found[0]?found[0]:null).catch(()=>null)));
+    const changed=mergePendingBridgeData(rows.filter(Boolean));
+    if(changed){
+      syncDirty=true;
+      setSyncStatus('<b>🔔 Puente de Pendientes sincronizado.</b> Llegó el mensajito de COMPRAR Y RESERVAR y ya se sumó en Pendientes con su código y su información de reclamo.');
+    }
+    return changed;
+  }catch(e){return false}
+  finally{pendingBridgeBusy=false}
 }
 async function syncWithCloud(reason){
   if(!cloudReady())return false;
@@ -4984,10 +5319,12 @@ async function syncWithCloud(reason){
   cloudSyncBusy=true;
   let ok=false;
   try{
+    await pullPendingBridge();
     let merged=collectSyncData();
     for(let attempt=0;attempt<3&&!ok;attempt++){
       const remote=await pullCloudData();
       merged=mergeSyncData(merged,remote);
+      merged=mergeSyncData(merged,collectSyncData());
       merged.app=TU_MANILLA_APP_ID;
       merged.version=3;
       merged.updatedAt=Math.max(Date.now(),Number((remote||{}).updatedAt||0)+1);
@@ -4998,14 +5335,18 @@ async function syncWithCloud(reason){
         body:JSON.stringify({id:TU_MANILLA_CLOUD_ROW_ID,data:merged,updated_at:new Date(merged.updatedAt).toISOString(),device_id:syncDeviceId})
       });
       const verify=await pullCloudData();
-      if(verify&&syncDataSignature(verify)===syncDataSignature(merged))ok=true;
+      if(verify&&syncDataSignature(verify)===syncDataSignature(merged)){
+        const withCurrent=mergeSyncData(merged,collectSyncData());
+        if(syncDataSignature(withCurrent)!==syncDataSignature(merged)){merged=withCurrent;continue}
+        ok=true;
+      }
       else if(verify)merged=mergeSyncData(merged,verify);
     }
     if(!ok)throw new Error('La nube cambió mientras se sincronizaba');
     applySyncData(merged);
     clearConfirmedSyncOutbox(merged);
     syncDirty=cloudSyncQueued||syncOutbox.length>0;
-    setSyncStatus('<b>Sincronizado en la única nube de Tu Manilla Checktiva</b> · '+new Date().toLocaleTimeString()+' · Todas las casillas están en la misma base sincronizada.');
+    setSyncStatus('<b>Sincronizado en la única nube de Tu Manilla Checktiva</b> · '+new Date().toLocaleTimeString()+' · Puente de Pendientes, base y nube quedaron unificados en todos los celulares, tablets y computadores.');
     return true;
   }catch(e){
     syncDirty=true;
@@ -5029,17 +5370,19 @@ async function pollCloudSync(force=false){
   cloudSyncBusy=true;
   let needsPush=false;
   try{
+    needsPush=await pullPendingBridge();
     const remote=await pullCloudData();
     if(!remote){
       needsPush=true;
-    }else if(Number(remote.updatedAt||0)===syncUpdatedAt&&remote.deviceId===syncDeviceId){
+    }else if(Number(remote.updatedAt||0)===syncUpdatedAt&&remote.deviceId===syncDeviceId&&!needsPush){
       defaultSyncStatus();
     }else{
       const local=collectSyncData();
-      const merged=mergeSyncData(local,remote);
+      let merged=mergeSyncData(local,remote);
+      merged=mergeSyncData(merged,collectSyncData());
       if(syncDataSignature(merged)!==syncDataSignature(local))applySyncData(merged);
-      needsPush=syncDataSignature(merged)!==syncDataSignature(remote);
-      setSyncStatus('<b>Sincronizado en la única nube de Tu Manilla Checktiva</b> · '+new Date().toLocaleTimeString()+' · Llegó la base más reciente y todas las casillas se actualizaron.');
+      needsPush=needsPush||syncDataSignature(merged)!==syncDataSignature(remote);
+      setSyncStatus('<b>Sincronizado en la única nube de Tu Manilla Checktiva</b> · '+new Date().toLocaleTimeString()+' · Llegó la base más reciente, el puente de Pendientes se sumó y todas las casillas se actualizaron.');
     }
     return true;
   }catch(e){
@@ -5067,7 +5410,7 @@ window.addEventListener('online',()=>pollCloudSync());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollCloudSync()});
 
 
-setupSelectTrays();refreshAllViews();defaultSyncStatus();pollCloudSync();startConfigSyncTimer();
+setupSelectTrays();refreshAllViews();defaultSyncStatus();handleGoogleAuthCallback().then(done=>{if(!done)pollCloudSync()});startConfigSyncTimer();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
